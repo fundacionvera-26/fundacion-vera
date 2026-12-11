@@ -1,0 +1,2734 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundación Vera — Sparking Creativity Worldwide</title>
+
+  <link rel="icon" type="image/png" href="Favicon.png" />
+
+  <!-- Google Fonts: Montserrat, Playfair Display, EB Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vera: {
+              cyan: '#3ED1E1',
+              cyanHover: '#2BBCCE',
+              light: '#EEFCFE',
+              teal: '#324B4E',
+              tealDeep: '#24383B',
+              tealMuted: '#4E6B6F'
+            }
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            subtitle: ['Playfair Display', 'serif'],
+            body: ['EB Garamond', 'serif']
+          },
+          boxShadow: {
+            'soft': '0 12px 36px -8px rgba(50, 75, 78, 0.08)',
+            'card': '0 18px 44px -12px rgba(50, 75, 78, 0.12)',
+            'glow': '0 0 32px rgba(62, 209, 225, 0.35)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --vera-cyan: #3ED1E1;
+      --vera-light: #EEFCFE;
+      --vera-teal: #324B4E;
+    }
+
+    body {
+      font-family: 'EB Garamond', serif;
+      color: #324B4E;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    h1, .font-montserrat {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    h2, .font-playfair {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-garamond {
+      font-family: 'EB Garamond', serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EEFCFE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #88BDC3;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #324B4E;
+    }
+
+    /* Smooth Parallax Hardware Acceleration */
+    .parallax-layer {
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+
+    /* Subtle Spark Pulse Animation */
+    @keyframes sparkPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.92; }
+      50% { transform: scale(1.12) rotate(6deg); opacity: 1; }
+    }
+    .spark-animate {
+      transform-origin: center;
+      animation: sparkPulse 4.5s ease-in-out infinite;
+    }
+
+    .hero-visual-card {
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero-image-slide {
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 1s ease, transform 6s ease;
+    }
+
+    .hero-image-slide.is-active {
+      opacity: 0.95;
+      transform: scale(1);
+    }
+
+    .hero-image-slide.hero-image-lowered {
+      object-position: center bottom;
+    }
+
+    .hero-image-slide.hero-image-lowered.is-active {
+      transform: scale(1);
+    }
+
+    .hero-image-slide.hero-image-flipped {
+      transform: scaleX(-1) scale(1.04);
+    }
+
+    .hero-image-slide.hero-image-flipped.is-active {
+      transform: scaleX(-1) scale(1);
+    }
+
+    .hero-image-wash {
+      background: linear-gradient(145deg, rgba(238, 252, 254, 0.88), rgba(255, 255, 255, 0.72) 48%, rgba(221, 248, 252, 0.86));
+    }
+
+    .hero-emblem-shell {
+      transform: translate3d(var(--emblem-x, 0), var(--emblem-y, 0), 0);
+      transition: transform 0.18s ease-out;
+    }
+
+    .hero-orbit-spark {
+      position: absolute;
+      z-index: 20;
+      width: clamp(1.4rem, 5vw, 2.2rem);
+      height: clamp(1.4rem, 5vw, 2.2rem);
+      pointer-events: none;
+      filter: drop-shadow(0 0 10px rgba(62, 209, 225, 0.72));
+      transform: translate(-50%, -50%);
+      will-change: left, top, transform;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-image-slide {
+        transition: none;
+      }
+
+      .hero-emblem-shell {
+        transition: none;
+      }
+
+      .spark-animate {
+        animation: none;
+      }
+    }
+
+    /* Reveal on scroll */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Program Tab Active Underline */
+    .program-tab-active {
+      background-color: #324B4E;
+      color: #FFFFFF;
+      border-color: #324B4E;
+    }
+
+    /* Custom Select Arrow with Comfortable Right Inset */
+    select.vera-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding-right: 3rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23324B4E' stroke-width='2.2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1.15rem center;
+      background-size: 1rem 1rem;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-vera-cyan/30 selection:text-vera-teal">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY GLASSMORPHISM NAVBAR                                           -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-white/85 backdrop-blur-md border-b border-vera-teal/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none" aria-label="Fundación Vera Home">
+          <img src="Logo.png" alt="Fundación Vera" class="h-12 w-auto shrink-0 transition-transform duration-300 group-hover:scale-105">
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
+          <a href="#who-we-are" data-i18n="nav.who" class="font-heading text-xs font-semibold uppercase tracking-wider text-vera-teal hover:text-vera-cyanHover transition-colors">Who we are</a>
+          <a href="#what-we-do" data-i18n="nav.what" class="font-heading text-xs font-semibold uppercase tracking-wider text-vera-teal hover:text-vera-cyanHover transition-colors">What we do</a>
+          <a href="#our-approach" data-i18n="nav.approach" class="font-heading text-xs font-semibold uppercase tracking-wider text-vera-teal hover:text-vera-cyanHover transition-colors">Our approach</a>
+          <a href="#where-we-work" data-i18n="nav.where" class="font-heading text-xs font-semibold uppercase tracking-wider text-vera-teal hover:text-vera-cyanHover transition-colors">Where we work</a>
+          <a href="#get-involved" data-i18n="nav.involved" class="font-heading text-xs font-semibold uppercase tracking-wider text-vera-teal hover:text-vera-cyanHover transition-colors">Get involved</a>
+          <a href="#contact" data-i18n="nav.contact" class="font-heading text-xs font-semibold uppercase tracking-wider text-vera-teal hover:text-vera-cyanHover transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Language Pill + Mobile Menu Button -->
+        <div class="flex items-center gap-2.5 sm:gap-4">
+          <!-- Bilingual EN / ES Toggle Pill -->
+          <div class="inline-flex items-center p-1 rounded-full bg-vera-light border border-vera-teal/15" role="group" aria-label="Language Switcher">
+            <button type="button" id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full font-heading text-xs font-bold tracking-wider transition-all bg-vera-teal text-white shadow-sm">
+              EN
+            </button>
+            <button type="button" id="btn-lang-es" onclick="setLanguage('es')" class="px-2.5 py-1 rounded-full font-heading text-xs font-bold tracking-wider transition-all text-vera-teal hover:text-vera-cyanHover">
+              ES
+            </button>
+          </div>
+
+          <!-- Mobile Hamburger -->
+          <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-vera-teal hover:bg-vera-light focus:outline-none" aria-label="Open menu">
+            <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-vera-teal/10 px-6 py-5 space-y-4 shadow-xl">
+      <a href="#who-we-are" onclick="closeMobileMenu()" data-i18n="nav.who" class="block font-heading text-sm font-bold uppercase tracking-wider text-vera-teal hover:text-vera-cyanHover py-1">Who we are</a>
+      <a href="#what-we-do" onclick="closeMobileMenu()" data-i18n="nav.what" class="block font-heading text-sm font-bold uppercase tracking-wider text-vera-teal hover:text-vera-cyanHover py-1">What we do</a>
+      <a href="#our-approach" onclick="closeMobileMenu()" data-i18n="nav.approach" class="block font-heading text-sm font-bold uppercase tracking-wider text-vera-teal hover:text-vera-cyanHover py-1">Our approach</a>
+      <a href="#where-we-work" onclick="closeMobileMenu()" data-i18n="nav.where" class="block font-heading text-sm font-bold uppercase tracking-wider text-vera-teal hover:text-vera-cyanHover py-1">Where we work</a>
+      <a href="#get-involved" onclick="closeMobileMenu()" data-i18n="nav.involved" class="block font-heading text-sm font-bold uppercase tracking-wider text-vera-teal hover:text-vera-cyanHover py-1">Get involved</a>
+      <a href="#contact" onclick="closeMobileMenu()" data-i18n="nav.contact" class="block font-heading text-sm font-bold uppercase tracking-wider text-vera-teal hover:text-vera-cyanHover py-1">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="pt-20">
+
+    <!-- ===================================================================== -->
+    <!-- 1. HERO SECTION WITH MULTI-LAYER PARALLAX                             -->
+    <!-- ===================================================================== -->
+    <section class="relative min-h-[88vh] flex items-center overflow-hidden bg-gradient-to-br from-vera-light via-white to-[#DDF8FC]">
+      <div id="hero-image-cycle" class="absolute inset-0 z-0" aria-hidden="true">
+        <img src="Hero 1.jpg" alt="" class="hero-image-slide hero-image-flipped is-active absolute inset-0 w-full h-full object-cover">
+        <img src="Hero 2.jpg" alt="" class="hero-image-slide absolute inset-0 w-full h-full object-cover">
+        <img src="Hero 3.jpg" alt="" class="hero-image-slide hero-image-lowered absolute inset-0 w-full h-full object-cover">
+        <div class="hero-image-wash absolute inset-0"></div>
+      </div>
+
+      <!-- Parallax Background Layer 1: Architectural Light & Studio Geometry -->
+      <div class="parallax-layer absolute inset-0 pointer-events-none" data-speed="0.22">
+        <div class="absolute -top-24 -right-24 w-[540px] h-[540px] rounded-full bg-vera-cyan/15 blur-3xl"></div>
+        <div class="absolute bottom-[-120px] left-[-80px] w-[480px] h-[480px] rounded-full bg-vera-teal/10 blur-3xl"></div>
+        <!-- Subtle Studio Architectural Grid -->
+        <svg class="w-full h-full opacity-[0.14]" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="heroGrid" width="64" height="64" patternUnits="userSpaceOnUse">
+              <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#324B4E" stroke-width="0.75" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#heroGrid)" />
+        </svg>
+      </div>
+
+      <!-- Parallax Layer 2: Floating Orbital Rings & Spark Accents -->
+      <div class="parallax-layer absolute inset-0 pointer-events-none" data-speed="-0.14">
+        <svg class="absolute right-[6%] top-[14%] w-72 h-72 sm:w-96 sm:h-96 text-vera-cyan/25" viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="175" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 8" />
+          <circle cx="200" cy="200" r="130" stroke="#324B4E" stroke-opacity="0.12" stroke-width="1.5" />
+          <path d="M315 55 C318 75 322 79 342 82 C322 85 318 89 315 109 C312 89 308 85 288 82 C308 79 312 75 315 55 Z" fill="#3ED1E1" class="spark-animate" />
+        </svg>
+      </div>
+
+      <!-- Hero Content Container -->
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-vera-cyan/40 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-vera-cyan animate-ping"></span>
+              <span data-i18n="hero.badge" class="font-heading text-xs font-bold tracking-[0.16em] uppercase text-vera-teal">
+                International Charitable Foundation
+              </span>
+            </div>
+
+            <h1 data-i18n="hero.h1" class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-[3.55rem] text-vera-teal leading-[1.1] tracking-tight">
+              Sparking creativity around the world.
+            </h1>
+
+            <h2 data-i18n="hero.h2" class="font-subtitle text-xl sm:text-2xl text-vera-teal/90 leading-relaxed font-normal max-w-2xl">
+              We invest in creative talent and ideas, making opportunities accessible to people shaping the world through imagination, innovation and expression.
+            </h2>
+
+            <!-- Primary & Secondary Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#what-we-do" data-i18n="hero.ctaPrimary" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-vera-teal hover:bg-vera-tealDeep text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider shadow-card transition-all transform hover:-translate-y-0.5">
+                Discover what we do
+                <svg class="w-4 h-4 text-vera-cyan" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <button type="button" onclick="openDonateModal()" data-i18n="hero.ctaDonate" class="inline-flex items-center justify-center px-7 py-4 rounded-full bg-vera-cyan hover:bg-vera-cyanHover text-vera-teal font-heading font-extrabold text-xs sm:text-sm uppercase tracking-widest shadow-sm hover:shadow-glow transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                Donate
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Visual Composition: Parallax Interactive Emblem & Studio Light Artwork -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="parallax-layer relative w-full max-w-md" data-speed="-0.08">
+              <div id="hero-visual-card" class="hero-visual-card relative rounded-3xl bg-white/80 backdrop-blur-md p-8 sm:p-10 border border-vera-teal/10 shadow-card">
+                <!-- Large Hero Emblem Graphic -->
+                <div id="hero-emblem-stage" class="relative mx-auto w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+                  <div class="absolute inset-0 rounded-full bg-vera-cyan/15 blur-2xl"></div>
+                  <div class="hero-emblem-shell relative w-full h-full">
+                    <svg class="relative w-full h-full drop-shadow-xl" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <radialGradient id="heroEmblemCyan" cx="40%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#89EEF8" />
+                        <stop offset="55%" stop-color="#3ED1E1" />
+                        <stop offset="100%" stop-color="#22B2C2" />
+                      </radialGradient>
+                    </defs>
+                    <!-- Crescent Base -->
+                    <circle cx="104" cy="112" r="92" fill="#324B4E" />
+                    <!-- Cyan Sphere -->
+                    <circle cx="114" cy="102" r="78" fill="url(#heroEmblemCyan)" />
+                    <!-- Glossy Specular Arcs -->
+                    <path d="M70 60 A60 60 0 0 1 134 48 L128 57 A50 50 0 0 0 70 60 Z" fill="#EEFCFE" opacity="0.9" />
+                    <path d="M160 76 A60 60 0 0 1 154 144 L150 140 A52 52 0 0 0 154 80 Z" fill="#EEFCFE" opacity="0.9" />
+                    <!-- Reaching Figure -->
+                    <circle cx="74" cy="116" r="9.6" fill="#FFFFFF" />
+                    <path d="M46 156 C50 140 60 134 76 132 C88 130 96 120 102 108 C105 104 109 106 107 112 C102 126 92 138 90 148 C89 160 86 176 81 194 L71 190 C74 176 75 166 74 159 C67 166 61 176 56 185 L48 180 C55.6 168 61.6 156 61.6 149 C57.6 149 52 153 48 160 C46.4 162 45 160 46 156 Z" fill="#FFFFFF" />
+                    <!-- Luminous Four-Point Spark -->
+                    <path d="M154 18 C157.2 40 161.2 44 184 47.2 C161.2 50.4 157.2 54.4 154 76 C150.8 54.4 146.8 50.4 124 47.2 C146.8 44 150.8 40 154 18 Z" fill="#FFFFFF" stroke="#EEFCFE" stroke-width="1.5" class="spark-animate" />
+                    </svg>
+                  </div>
+                  <svg id="hero-orbit-spark" class="hero-orbit-spark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <path d="M20 1 C21.8 12.4 27.6 18.2 39 20 C27.6 21.8 21.8 27.6 20 39 C18.2 27.6 12.4 21.8 1 20 C12.4 18.2 18.2 12.4 20 1 Z" fill="#FFFFFF" stroke="#3ED1E1" stroke-width="1.5" />
+                  </svg>
+                </div>
+
+                <!-- Caption Strip -->
+                <div class="relative z-10 mt-6 pt-5 border-t border-vera-teal/10 flex items-center justify-between text-sm">
+                  <span data-i18n="hero.cardTag" class="font-subtitle italic text-vera-teal">Scholarships · Grants · Residencies</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. INTRO SECTION                                                      -->
+    <!-- ===================================================================== -->
+    <section class="py-20 sm:py-28 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start reveal-up">
+          <div class="lg:col-span-6">
+            <div class="inline-flex items-center gap-2 text-vera-cyanHover font-heading font-bold text-xs uppercase tracking-[0.2em] mb-4">
+              <span class="w-6 h-[2px] bg-vera-cyan"></span>
+              <span data-i18n="intro.eyebrow">Our Purpose</span>
+            </div>
+            <h1 data-i18n="intro.h1" class="font-heading font-extrabold text-3xl sm:text-4xl text-vera-teal leading-tight">
+              Creativity has the power to change the world
+            </h1>
+            <figure class="relative overflow-hidden rounded-3xl border border-vera-teal/10 shadow-soft mt-8">
+              <img src="Intro.jpg" alt="A group lifting a large globe together" class="w-full aspect-[16/10] object-cover object-center" />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-vera-teal/90 to-transparent px-5 py-5 pt-14 text-white">
+                <div data-i18n="intro.refBadge" class="font-heading text-[11px] font-bold uppercase tracking-wider text-vera-cyan">Creative Ecosystem</div>
+                <div data-i18n="intro.refText" class="font-subtitle italic text-base">Scholarships · Research Grants · Exhibitions · Residencies</div>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lg:col-span-6 lg:pt-24 space-y-6 text-xl sm:text-[1.35rem] leading-[1.75] text-vera-teal/90 font-body">
+            <p data-i18n="intro.p1">
+              At Fundación Vera, we believe creativity is one of our greatest resources. It brings people together, challenges convention and helps us imagine new possibilities. We are an international charitable foundation dedicated to supporting creative talent, advancing artistic and intellectual exploration, and making opportunities accessible to people with the vision and determination to make a difference.
+            </p>
+            <p data-i18n="intro.p2" class="text-vera-teal font-medium">
+              From scholarships and research grants to exhibitions, creative residencies and collaborative initiatives, we help turn potential into possibility.
+            </p>
+            <div class="pt-2">
+              <a href="#who-we-are" data-i18n="intro.cta" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-vera-light hover:bg-vera-cyan text-vera-teal font-heading font-bold text-xs uppercase tracking-wider border border-vera-cyan/40 transition-all">
+                Get to know us
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. OUR IMPACT SECTION (HIGH-CONTRAST DEEP TEAL BAND)                  -->
+    <!-- ===================================================================== -->
+    <section id="impact" class="relative py-20 sm:py-28 bg-vera-teal text-white overflow-hidden">
+      <!-- Subtle Parallax Glow Accents -->
+      <div class="parallax-layer absolute inset-0 pointer-events-none" data-speed="0.15">
+        <div class="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-vera-cyan/10 blur-3xl"></div>
+        <div class="absolute -bottom-24 right-10 w-80 h-80 rounded-full bg-vera-cyan/10 blur-3xl"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-16 reveal-up">
+          <span data-i18n="impact.eyebrow" class="inline-block font-heading font-bold text-xs uppercase tracking-[0.22em] text-vera-cyan mb-3">
+            Our impact
+          </span>
+          <h1 data-i18n="impact.h1" class="font-heading font-extrabold text-3xl sm:text-5xl text-white tracking-tight mb-6">
+            Creativity in motion
+          </h1>
+          <p data-i18n="impact.body" class="font-body text-xl sm:text-2xl text-vera-light/90 leading-relaxed">
+            Our work is built around people and ideas. Every scholarship awarded and project supported contributes to a more diverse and dynamic creative landscape.
+          </p>
+        </div>
+
+        <!-- 4 Animated Stat Counters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 reveal-up">
+          <div class="rounded-3xl bg-white/5 border border-vera-light/15 p-8 text-center backdrop-blur-sm hover:border-vera-cyan/50 transition-colors">
+            <div class="font-heading font-extrabold text-4xl sm:text-5xl text-vera-cyan mb-3">
+              <span class="stat-counter" data-target="250" data-suffix="+">250+</span>
+            </div>
+            <p data-i18n="impact.stat1" class="font-subtitle text-lg text-vera-light leading-snug">
+              creative talents supported
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-white/5 border border-vera-light/15 p-8 text-center backdrop-blur-sm hover:border-vera-cyan/50 transition-colors">
+            <div class="font-heading font-extrabold text-4xl sm:text-5xl text-vera-cyan mb-3">
+              <span class="stat-counter" data-target="100" data-suffix="+">100+</span>
+            </div>
+            <p data-i18n="impact.stat2" class="font-subtitle text-lg text-vera-light leading-snug">
+              scholarships and grants awarded
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-white/5 border border-vera-light/15 p-8 text-center backdrop-blur-sm hover:border-vera-cyan/50 transition-colors">
+            <div class="font-heading font-extrabold text-4xl sm:text-5xl text-vera-cyan mb-3">
+              <span class="stat-counter" data-target="15" data-suffix="+">15+</span>
+            </div>
+            <p data-i18n="impact.stat3" class="font-subtitle text-lg text-vera-light leading-snug">
+              countries reached
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-white/5 border border-vera-light/15 p-8 text-center backdrop-blur-sm hover:border-vera-cyan/50 transition-colors">
+            <div class="font-heading font-extrabold text-4xl sm:text-5xl text-vera-cyan mb-3">
+              <span class="stat-counter" data-target="11" data-suffix="">11</span>
+            </div>
+            <p data-i18n="impact.stat4" class="font-subtitle text-lg text-vera-light leading-snug">
+              creative disciplines represented
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. WHO WE ARE (ABOUT, MISSION, VISION & 6 VALUES)                     -->
+    <!-- ===================================================================== -->
+    <section id="who-we-are" class="py-20 sm:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Intro -->
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-16 reveal-up">
+          <div class="lg:col-span-6">
+            <span data-i18n="who.eyebrow" class="inline-block font-heading font-bold text-xs uppercase tracking-[0.22em] text-vera-cyanHover mb-3">
+              Who we are
+            </span>
+            <h1 data-i18n="who.h1" class="font-heading font-extrabold text-3xl sm:text-5xl text-vera-teal tracking-tight mb-3">
+              Who we are
+            </h1>
+            <h2 data-i18n="who.subtitle" class="font-subtitle text-xl sm:text-2xl text-vera-cyanHover mb-8">
+              A world of ideas. A world of possibilities.
+            </h2>
+            <div class="space-y-5 font-body text-xl sm:text-[1.32rem] text-vera-teal/90 leading-relaxed">
+              <p data-i18n="who.p1">
+                As an independent charitable foundation, Fundación Vera works internationally to support creative talent and expand access to opportunities in the arts, writing, culture, design, research and other creative disciplines.
+              </p>
+              <p data-i18n="who.p2" class="font-subtitle italic text-vera-teal text-xl sm:text-2xl py-2">
+                We believe that talent exists everywhere, but opportunity does not.
+              </p>
+              <p data-i18n="who.p3">
+                Our purpose is to help bridge that gap by providing resources, support and meaningful connections to people whose creativity deserves the chance to grow. Through education, funding, collaboration and cultural exchange, we champion people and initiatives that enrich communities and contribute to a more imaginative world.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 lg:pt-12">
+            <figure class="relative overflow-hidden rounded-3xl border border-vera-teal/10 shadow-soft">
+              <img src="Creative.jpg" alt="Creative community and international collaboration" class="w-full h-auto" />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-vera-teal/90 to-transparent px-5 py-5 pt-14 text-white">
+                <div class="font-heading text-[11px] font-bold uppercase tracking-wider text-vera-cyan">Creative Community</div>
+                <div data-i18n="who.refNote" class="font-subtitle italic text-base">
+                  Independent international philanthropy across arts, writing, culture, design & research.
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Mission & Vision Cards with PDF Flat Images -->
+        <div class="grid md:grid-cols-2 gap-8 mb-20 reveal-up">
+          <!-- Mission Card -->
+          <div class="rounded-3xl bg-vera-light border border-vera-cyan/30 p-8 sm:p-10 shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shadow-sm">
+                  <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="15" stroke="#324B4E" stroke-width="2" />
+                    <circle cx="20" cy="20" r="6" fill="#3ED1E1" />
+                    <path d="M20 2V8M20 32V38M2 20H8M32 20H38" stroke="#324B4E" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <img src="https://placehold.co/96x64/FFFFFF/324B4E?text=FLAT+IMG" alt="Mission flat image" onerror="this.src='https://placehold.co/96x64/FFFFFF/324B4E?text=Mission'" class="w-24 h-16 object-cover rounded-xl border border-vera-teal/15" />
+              </div>
+              <h1 data-i18n="who.missionTitle" class="font-heading font-extrabold text-2xl sm:text-3xl text-vera-teal mb-4">
+                Mission
+              </h1>
+              <p data-i18n="who.missionBody" class="font-body text-xl text-vera-teal/90 leading-relaxed">
+                To empower creative talent around the world by providing access to education, funding, resources and opportunities that enable creatives to develop their potential, bring ideas to life and make meaningful contributions to society.
+              </p>
+            </div>
+          </div>
+
+          <!-- Vision Card -->
+          <div class="rounded-3xl bg-vera-teal text-white p-8 sm:p-10 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center">
+                  <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                    <path d="M5 26C9 17 14 13 20 13C26 13 31 17 35 26" stroke="#3ED1E1" stroke-width="2.2" stroke-linecap="round" />
+                    <path d="M20 5C21 10 22 11 27 12C22 13 21 14 20 19C19 14 18 13 13 12C18 11 19 10 20 5Z" fill="#EEFCFE" />
+                    <line x1="6" y1="31" x2="34" y2="31" stroke="#EEFCFE" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <img src="https://placehold.co/96x64/24383B/3ED1E1?text=FLAT+IMG" alt="Vision flat image" onerror="this.src='https://placehold.co/96x64/24383B/3ED1E1?text=Vision'" class="w-24 h-16 object-cover rounded-xl border border-vera-light/20" />
+              </div>
+              <h1 data-i18n="who.visionTitle" class="font-heading font-extrabold text-2xl sm:text-3xl text-white mb-4">
+                Vision
+              </h1>
+              <p data-i18n="who.visionBody" class="font-body text-xl text-vera-light/95 leading-relaxed">
+                A world where creativity knows no boundaries, talent isn't limited by circumstance, and everyone has the opportunity to pursue their ideas and imagination.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Values Grid (6 Cards on #EEFCFE Tint) -->
+        <div class="reveal-up">
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+            <img src="https://placehold.co/88x56/EEFCFE/324B4E?text=FLAT+IMG" alt="Values flat image" onerror="this.src='https://placehold.co/88x56/EEFCFE/324B4E?text=Values'" class="w-22 h-14 object-cover rounded-xl border border-vera-teal/15" />
+            <h1 data-i18n="who.valuesTitle" class="font-heading font-extrabold text-2xl sm:text-4xl text-vera-teal">
+              Values
+            </h1>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Value 1 -->
+            <div class="rounded-3xl bg-vera-light/85 border border-vera-teal/10 p-7 hover:border-vera-cyan transition-all hover:-translate-y-1">
+              <div class="w-11 h-11 rounded-2xl bg-white border border-vera-cyan/30 flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8.5" stroke="#324B4E" stroke-width="2" />
+                  <ellipse cx="12" cy="12" rx="4" ry="8.5" stroke="#3ED1E1" stroke-width="2" />
+                </svg>
+              </div>
+              <h2 data-i18n="values.v1Title" class="font-subtitle text-xl font-semibold text-vera-teal mb-2.5">
+                Creativity without borders
+              </h2>
+              <p data-i18n="values.v1Body" class="font-body text-lg text-vera-teal/85 leading-relaxed">
+                We celebrate diverse perspectives, disciplines and cultures.
+              </p>
+            </div>
+
+            <!-- Value 2 -->
+            <div class="rounded-3xl bg-vera-light/85 border border-vera-teal/10 p-7 hover:border-vera-cyan transition-all hover:-translate-y-1">
+              <div class="w-11 h-11 rounded-2xl bg-white border border-vera-cyan/30 flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 18L19 6" stroke="#324B4E" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="7" cy="8" r="3" fill="#3ED1E1" />
+                  <circle cx="17" cy="16" r="3" stroke="#324B4E" stroke-width="2" />
+                </svg>
+              </div>
+              <h2 data-i18n="values.v2Title" class="font-subtitle text-xl font-semibold text-vera-teal mb-2.5">
+                Equal opportunity
+              </h2>
+              <p data-i18n="values.v2Body" class="font-body text-lg text-vera-teal/85 leading-relaxed">
+                We strive to democratize access to creative education, resources and opportunities.
+              </p>
+            </div>
+
+            <!-- Value 3 -->
+            <div class="rounded-3xl bg-vera-light/85 border border-vera-teal/10 p-7 hover:border-vera-cyan transition-all hover:-translate-y-1">
+              <div class="w-11 h-11 rounded-2xl bg-white border border-vera-cyan/30 flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 4C13 9 14 10 19 11C14 12 13 13 12 18C11 13 10 12 5 11C10 10 11 9 12 4Z" fill="#3ED1E1" />
+                  <circle cx="18" cy="18" r="2.2" stroke="#324B4E" stroke-width="1.8" />
+                </svg>
+              </div>
+              <h2 data-i18n="values.v3Title" class="font-subtitle text-xl font-semibold text-vera-teal mb-2.5">
+                Curiosity and exploration
+              </h2>
+              <p data-i18n="values.v3Body" class="font-body text-lg text-vera-teal/85 leading-relaxed">
+                We encourage experimentation, independent thinking and the courage to explore new possibilities.
+              </p>
+            </div>
+
+            <!-- Value 4 -->
+            <div class="rounded-3xl bg-vera-light/85 border border-vera-teal/10 p-7 hover:border-vera-cyan transition-all hover:-translate-y-1">
+              <div class="w-11 h-11 rounded-2xl bg-white border border-vera-cyan/30 flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                  <circle cx="8" cy="12" r="3.5" fill="#3ED1E1" />
+                  <circle cx="16" cy="12" r="3.5" stroke="#324B4E" stroke-width="2" />
+                  <path d="M11.5 12H12.5" stroke="#324B4E" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h2 data-i18n="values.v4Title" class="font-subtitle text-xl font-semibold text-vera-teal mb-2.5">
+                Collaboration and connection
+              </h2>
+              <p data-i18n="values.v4Body" class="font-body text-lg text-vera-teal/85 leading-relaxed">
+                We believe creativity thrives when people share knowledge, exchange ideas and work across disciplines and cultures.
+              </p>
+            </div>
+
+            <!-- Value 5 -->
+            <div class="rounded-3xl bg-vera-light/85 border border-vera-teal/10 p-7 hover:border-vera-cyan transition-all hover:-translate-y-1">
+              <div class="w-11 h-11 rounded-2xl bg-white border border-vera-cyan/30 flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 4L19 7V12.5C19 16.8 16 20 12 21C8 20 5 16.8 5 12.5V7L12 4Z" stroke="#324B4E" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M9.5 12.2L11.3 14L14.8 10.2" stroke="#3ED1E1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h2 data-i18n="values.v5Title" class="font-subtitle text-xl font-semibold text-vera-teal mb-2.5">
+                Integrity and accountability
+              </h2>
+              <p data-i18n="values.v5Body" class="font-body text-lg text-vera-teal/85 leading-relaxed">
+                We're committed to transparency, responsible stewardship of resources and meaningful, measurable impact.
+              </p>
+            </div>
+
+            <!-- Value 6 -->
+            <div class="rounded-3xl bg-vera-light/85 border border-vera-teal/10 p-7 hover:border-vera-cyan transition-all hover:-translate-y-1">
+              <div class="w-11 h-11 rounded-2xl bg-white border border-vera-cyan/30 flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 19V7" stroke="#324B4E" stroke-width="2" stroke-linecap="round" />
+                  <path d="M12 12C12 8.5 15 6 19 6C19 9.5 16 12 12 12Z" fill="#3ED1E1" />
+                  <path d="M12 14C12 11 9 9 5 9C5 12 8 14 12 14Z" stroke="#324B4E" stroke-width="1.8" />
+                </svg>
+              </div>
+              <h2 data-i18n="values.v6Title" class="font-subtitle text-xl font-semibold text-vera-teal mb-2.5">
+                Lasting impact
+              </h2>
+              <p data-i18n="values.v6Body" class="font-body text-lg text-vera-teal/85 leading-relaxed">
+                We support creative journeys and initiatives with the potential to enrich individuals, communities and society over the long term.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. WHAT WE DO (PROGRAMS, GLOBAL NETWORK & ADDITIONAL INITIATIVES)     -->
+    <!-- ===================================================================== -->
+    <section id="what-we-do" class="py-20 sm:py-28 bg-[#F7FDFE] border-y border-vera-teal/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-14 reveal-up">
+          <span data-i18n="what.eyebrow" class="inline-block font-heading font-bold text-xs uppercase tracking-[0.22em] text-vera-cyanHover mb-3">
+            What we do
+          </span>
+          <h1 data-i18n="what.h1" class="font-heading font-extrabold text-3xl sm:text-5xl text-vera-teal tracking-tight mb-6">
+            Turning creative potential into opportunity.
+          </h1>
+          <p data-i18n="what.body" class="font-body text-xl sm:text-[1.3rem] text-vera-teal/90 leading-relaxed">
+            We support creativity at every stage of the journey, from the first spark of an idea to the development of ambitious projects and established creative practices. Through scholarships, grants, mentorship and international platforms, we help talented creatives access the resources, networks and opportunities they need to move forward.
+          </p>
+        </div>
+
+        <!-- Program Filter / Quick Jump Pills -->
+        <div class="flex flex-wrap justify-center gap-2.5 mb-12 reveal-up" role="tablist" aria-label="Program Filter">
+          <button type="button" onclick="filterPrograms('all')" id="tab-all" class="program-tab-active px-4 py-2 rounded-full font-heading text-xs font-bold uppercase tracking-wider border border-vera-teal/20 transition-all">
+            <span data-i18n="what.filterAll">All Programs (4)</span>
+          </button>
+          <button type="button" onclick="filterPrograms('grant')" id="tab-grant" class="bg-white text-vera-teal hover:bg-vera-cyan/20 px-4 py-2 rounded-full font-heading text-xs font-bold uppercase tracking-wider border border-vera-teal/20 transition-all">
+            The Creator's Grant
+          </button>
+          <button type="button" onclick="filterPrograms('fund')" id="tab-fund" class="bg-white text-vera-teal hover:bg-vera-cyan/20 px-4 py-2 rounded-full font-heading text-xs font-bold uppercase tracking-wider border border-vera-teal/20 transition-all">
+            The Creator Fund
+          </button>
+          <button type="button" onclick="filterPrograms('exhibition')" id="tab-exhibition" class="bg-white text-vera-teal hover:bg-vera-cyan/20 px-4 py-2 rounded-full font-heading text-xs font-bold uppercase tracking-wider border border-vera-teal/20 transition-all">
+            Exhibition & Presentation Grants
+          </button>
+          <button type="button" onclick="filterPrograms('network')" id="tab-network" class="bg-white text-vera-teal hover:bg-vera-cyan/20 px-4 py-2 rounded-full font-heading text-xs font-bold uppercase tracking-wider border border-vera-teal/20 transition-all">
+            <span data-i18n="prog4.shortTab">Global Creative Network</span>
+          </button>
+        </div>
+
+        <!-- 4 Core Program Cards Grid -->
+        <div class="grid lg:grid-cols-2 gap-8" id="programs-grid">
+
+          <!-- PROGRAM 1: THE CREATOR'S GRANT -->
+          <article data-program="grant" class="program-card rounded-3xl bg-white border border-vera-teal/10 p-8 sm:p-10 shadow-soft hover:shadow-card transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="px-3.5 py-1 rounded-full bg-vera-light text-vera-teal font-heading font-bold text-[11px] uppercase tracking-widest border border-vera-cyan/40">
+                  01 · Flagship Scholarship
+                </span>
+                <span class="font-heading text-xs font-bold text-vera-cyanHover">2 YEARS</span>
+              </div>
+
+              <h1 data-i18n="prog1.title" class="font-heading font-extrabold text-2xl sm:text-3xl text-vera-teal mb-2">
+                The Creator's Grant
+              </h1>
+              <h2 data-i18n="prog1.subtitle" class="font-subtitle italic text-xl text-vera-cyanHover mb-5">
+                Two years to learn, explore and create.
+              </h2>
+
+              <div class="space-y-4 font-body text-lg sm:text-[1.15rem] text-vera-teal/90 leading-relaxed mb-6">
+                <p data-i18n="prog1.p1">
+                  The Creator's Grant is Fundación Vera's flagship scholarship program, designed to support talented individuals pursuing postgraduate creative education or undertaking independent research projects.
+                </p>
+                <p data-i18n="prog1.p2">
+                  Over a two-year period, selected recipients receive financial support to pursue a master's degree in a creative discipline or develop a research project that advances creative knowledge, practice or innovation. Beyond financial assistance, the program seeks to connect recipients with mentors, creative communities and opportunities to share their work internationally.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-[#F7FDFE] p-5 border border-vera-teal/10 mb-7">
+                <h3 data-i18n="prog1.listHeading" class="font-heading font-bold text-xs uppercase tracking-wider text-vera-teal mb-3">
+                  What it supports:
+                </h3>
+                <ul class="space-y-2 font-body text-lg text-vera-teal/90">
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog1.b1">Tuition and associated educational expenses.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog1.b2">Research and project development.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog1.b3">Creative materials, tools and equipment.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog1.b4">Travel and participation in relevant academic or cultural events.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog1.b5">Mentorship and professional development.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog1.b6">Opportunities to present and publish work.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" onclick="openBrochureModal('The Creator\'s Grant')" data-i18n="cta.requestBrochure" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-vera-teal hover:bg-vera-cyan text-white hover:text-vera-teal font-heading font-bold text-xs uppercase tracking-wider transition-all shadow-sm">
+                Request brochure
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- PROGRAM 2: THE CREATOR FUND -->
+          <article data-program="fund" class="program-card rounded-3xl bg-white border border-vera-teal/10 p-8 sm:p-10 shadow-soft hover:shadow-card transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="px-3.5 py-1 rounded-full bg-vera-light text-vera-teal font-heading font-bold text-[11px] uppercase tracking-widest border border-vera-cyan/40">
+                  02 · Project Funding
+                </span>
+                <span class="font-heading text-xs font-bold text-vera-cyanHover">INDIVIDUALS & COLLECTIVES</span>
+              </div>
+
+              <h1 data-i18n="prog2.title" class="font-heading font-extrabold text-2xl sm:text-3xl text-vera-teal mb-2">
+                The Creator Fund
+              </h1>
+              <h2 data-i18n="prog2.subtitle" class="font-subtitle italic text-xl text-vera-cyanHover mb-5">
+                Big ideas deserve the chance to happen.
+              </h2>
+
+              <div class="space-y-4 font-body text-lg sm:text-[1.15rem] text-vera-teal/90 leading-relaxed mb-6">
+                <p data-i18n="prog2.p1">
+                  The Creator Fund provides financial support to individuals, collectives and independent creative initiatives that aim to develop original ideas, experiment with new approaches, acquire creative resources, and bring meaningful projects to life. From early-stage concepts to ambitious works in progress, the fund helps bridge the gap between inspiration and execution.
+                </p>
+                <p data-i18n="prog2.p2">
+                  Eligible projects may span visual arts, design, architecture, photography, film, literature, music, performing arts, digital media, interdisciplinary research and emerging creative practices.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-[#F7FDFE] p-5 border border-vera-teal/10 mb-7">
+                <h3 data-i18n="prog2.listHeading" class="font-heading font-bold text-xs uppercase tracking-wider text-vera-teal mb-3">
+                  Support may include:
+                </h3>
+                <ul class="space-y-2 font-body text-lg text-vera-teal/90">
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog2.b1">Seed funding for new creative ideas.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog2.b2">Project development and production grants.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog2.b3">Research and experimentation funding.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog2.b4">Materials, equipment and technical resources.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog2.b5">Collaboration and interdisciplinary project funding.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" onclick="openBrochureModal('The Creator Fund')" data-i18n="cta.requestBrochureUpper" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-vera-teal hover:bg-vera-cyan text-white hover:text-vera-teal font-heading font-bold text-xs uppercase tracking-wider transition-all shadow-sm">
+                REQUEST BROCHURE
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- PROGRAM 3: EXHIBITION & PRESENTATION GRANTS -->
+          <article data-program="exhibition" class="program-card rounded-3xl bg-white border border-vera-teal/10 p-8 sm:p-10 shadow-soft hover:shadow-card transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="px-3.5 py-1 rounded-full bg-vera-light text-vera-teal font-heading font-bold text-[11px] uppercase tracking-widest border border-vera-cyan/40">
+                  03 · Public Showcases
+                </span>
+                <span class="font-heading text-xs font-bold text-vera-cyanHover">GLOBAL AUDIENCES</span>
+              </div>
+
+              <h1 data-i18n="prog3.title" class="font-heading font-extrabold text-2xl sm:text-3xl text-vera-teal mb-2">
+                Exhibition & Presentation Grants
+              </h1>
+              <h2 data-i18n="prog3.subtitle" class="font-subtitle italic text-xl text-vera-cyanHover mb-5">
+                Give creative work the space to be seen.
+              </h2>
+
+              <div class="space-y-4 font-body text-lg sm:text-[1.15rem] text-vera-teal/90 leading-relaxed mb-6">
+                <p data-i18n="prog3.p1">
+                  We support exhibitions, showcases, screenings, performances and other platforms that bring creative work to new audiences. Our exhibition grants help artists, curators, collectives and cultural organizations cover the costs of presenting creative projects, whether in independent spaces, established institutions or alternative cultural settings.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-[#F7FDFE] p-5 border border-vera-teal/10 mb-7">
+                <h3 data-i18n="prog3.listHeading" class="font-heading font-bold text-xs uppercase tracking-wider text-vera-teal mb-3">
+                  Eligible activities may include:
+                </h3>
+                <ul class="space-y-2 font-body text-lg text-vera-teal/90">
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog3.b1">Solo and group exhibitions.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog3.b2">Curated showcases and cultural programs.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog3.b3">Film screenings and multimedia presentations.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog3.b4">Public installations and creative interventions.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog3.b5">Publications, catalogs and exhibition documentation.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-vera-cyan font-bold mt-0.5">✦</span><span data-i18n="prog3.b6">International showcases and cultural exchange events.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" onclick="openBrochureModal('Exhibition & Presentation Grants')" data-i18n="cta.requestBrochureUpper" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-vera-teal hover:bg-vera-cyan text-white hover:text-vera-teal font-heading font-bold text-xs uppercase tracking-wider transition-all shadow-sm">
+                REQUEST BROCHURE
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- PROGRAM 4: GLOBAL CREATIVE NETWORK -->
+          <article data-program="network" class="program-card rounded-3xl bg-white border border-vera-teal/10 p-8 sm:p-10 shadow-soft hover:shadow-card transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="px-3.5 py-1 rounded-full bg-vera-light text-vera-teal font-heading font-bold text-[11px] uppercase tracking-widest border border-vera-cyan/40">
+                  04 · International Community
+                </span>
+                <span class="font-heading text-xs font-bold text-vera-cyanHover">PARTNERSHIPS & FORUMS</span>
+              </div>
+
+              <h1 data-i18n="prog4.title" class="font-heading font-extrabold text-2xl sm:text-3xl text-vera-teal mb-2">
+                Global Creative Network
+              </h1>
+              <h2 data-i18n="prog4.subtitle" class="font-subtitle italic text-xl text-vera-cyanHover mb-5">
+                Creativity grows when we connect.
+              </h2>
+
+              <div class="space-y-4 font-body text-lg sm:text-[1.15rem] text-vera-teal/90 leading-relaxed mb-6">
+                <p data-i18n="prog4.p1">
+                  We're building an international network that brings together artists, designers, writers, researchers, educators, cultural practitioners and creative entrepreneurs. Through networking opportunities, collaborative programs, knowledge exchange and international forums, we encourage connections that lead to new ideas and partnerships.
+                </p>
+              </div>
+
+              <!-- Visual Highlight Box for Global Creative Network -->
+              <div class="rounded-2xl bg-gradient-to-br from-vera-teal to-vera-tealDeep text-white p-6 mb-7">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-vera-cyan text-lg">✦</span>
+                  <span data-i18n="prog4.boxTitle" class="font-heading font-bold text-xs uppercase tracking-widest text-vera-cyan">
+                    Connected Practitioners
+                  </span>
+                </div>
+                <p data-i18n="prog4.boxBody" class="font-body text-lg text-vera-light/95 leading-relaxed">
+                  Artists · Designers · Writers · Researchers · Educators · Cultural Practitioners · Creative Entrepreneurs
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" onclick="openBrochureModal('Creative Residencies')" data-i18n="cta.requestBrochureUpper" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-vera-teal hover:bg-vera-cyan text-white hover:text-vera-teal font-heading font-bold text-xs uppercase tracking-wider transition-all shadow-sm">
+                REQUEST BROCHURE
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Additional Support Initiatives Block -->
+        <div class="mt-14 rounded-3xl bg-white border border-vera-teal/15 p-8 sm:p-10 shadow-soft reveal-up">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-5 border-b border-vera-teal/10">
+            <div>
+              <span data-i18n="addInitiatives.badge" class="inline-block px-3.5 py-1 rounded-full bg-vera-light text-vera-teal font-heading font-bold text-[11px] uppercase tracking-widest border border-vera-cyan/40">
+                05 · Additional Support
+              </span>
+              <h1 data-i18n="addInitiatives.title" class="font-heading font-extrabold text-2xl sm:text-3xl text-vera-teal mt-1">
+                Additional support initiatives
+              </h1>
+            </div>
+            <button type="button" onclick="openBrochureModal('The Creator\'s Grant')" data-i18n="cta.requestBrochureUpper" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-vera-teal hover:bg-vera-cyan text-white hover:text-vera-teal font-heading font-bold text-xs uppercase tracking-wider transition-all self-start sm:self-auto">
+              REQUEST BROCHURE
+            </button>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="rounded-2xl bg-[#F7FDFE] border border-vera-teal/10 p-6">
+              <h2 data-i18n="addInitiatives.i1Title" class="font-subtitle text-xl font-semibold text-vera-teal mb-2">
+                Creative Research Grants
+              </h2>
+              <p data-i18n="addInitiatives.i1Body" class="font-body text-lg text-vera-teal/90 leading-relaxed">
+                Supporting the ideas that move creative knowledge forward.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#F7FDFE] border border-vera-teal/10 p-6">
+              <h2 data-i18n="addInitiatives.i2Title" class="font-subtitle text-xl font-semibold text-vera-teal mb-2">
+                Creative Travel Fund
+              </h2>
+              <p data-i18n="addInitiatives.i2Body" class="font-body text-lg text-vera-teal/90 leading-relaxed">
+                Financial assistance for taking part in exhibitions, festivals, workshops, conferences, research visits and creative collaborations.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#F7FDFE] border border-vera-teal/10 p-6">
+              <h2 data-i18n="addInitiatives.i3Title" class="font-subtitle text-xl font-semibold text-vera-teal mb-2">
+                Creative residencies
+              </h2>
+              <p data-i18n="addInitiatives.i3Body" class="font-body text-lg text-vera-teal/90 leading-relaxed">
+                Space to think. Time to create. Room to experiment.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#F7FDFE] border border-vera-teal/10 p-6">
+              <h2 data-i18n="addInitiatives.i4Title" class="font-subtitle text-xl font-semibold text-vera-teal mb-2">
+                Mentorship and professional development
+              </h2>
+              <p data-i18n="addInitiatives.i4Body" class="font-body text-lg text-vera-teal/90 leading-relaxed">
+                Give creative talent room to grow.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#F7FDFE] border border-vera-teal/10 p-6">
+              <h2 data-i18n="addInitiatives.i5Title" class="font-subtitle text-xl font-semibold text-vera-teal mb-2">
+                Exhibitions, publications and showcases
+              </h2>
+              <p data-i18n="addInitiatives.i5Body" class="font-body text-lg text-vera-teal/90 leading-relaxed">
+                Give creative work the space to be seen.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-[#F7FDFE] border border-vera-teal/10 p-6">
+              <h2 data-i18n="addInitiatives.i6Title" class="font-subtitle text-xl font-semibold text-vera-teal mb-2">
+                Creative commissions
+              </h2>
+              <p data-i18n="addInitiatives.i6Body" class="font-body text-lg text-vera-teal/90 leading-relaxed">
+                Directly support creative works, from ideas to real-world projects.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. OUR APPROACH SECTION                                               -->
+    <!-- ===================================================================== -->
+    <section id="our-approach" class="py-20 sm:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-14 reveal-up">
+          <span data-i18n="approach.eyebrow" class="inline-block font-heading font-bold text-xs uppercase tracking-[0.22em] text-vera-cyanHover mb-3">
+            Our approach
+          </span>
+          <h1 data-i18n="approach.h1" class="font-heading font-extrabold text-3xl sm:text-5xl text-vera-teal tracking-tight mb-4">
+            More than funding. A foundation for creative growth.
+          </h1>
+          <h2 data-i18n="approach.subtitle" class="font-subtitle text-xl sm:text-2xl text-vera-teal/90 font-normal leading-relaxed mb-6">
+            Financial assistance is just the beginning. We take a holistic approach to supporting creative talent, building an ecosystem of opportunities that helps creatives develop their skills, pursue ambitious ideas, share their work and build meaningful connections.
+          </h2>
+          <p data-i18n="approach.lead" class="font-heading font-bold text-xs uppercase tracking-[0.18em] text-vera-cyanHover">
+            Our approach combines:
+          </p>
+        </div>
+
+        <!-- 6 Ecosystem Pillars with PDF Flat Icons -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 reveal-up">
+          <!-- Pillar 1 -->
+          <div class="group rounded-3xl bg-white border border-vera-teal/15 p-8 shadow-soft hover:border-vera-cyan transition-all">
+            <div class="flex items-center justify-between gap-3 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-vera-light flex items-center justify-center group-hover:bg-vera-cyan/25 transition-colors">
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                  <path d="M18 5L4 12L18 19L32 12L18 5Z" fill="#3ED1E1" />
+                  <path d="M8 15.5V24C8 24 12 28 18 28C24 28 28 24 28 24V15.5" stroke="#324B4E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M31 13V23" stroke="#324B4E" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <img src="https://placehold.co/48x48/EEFCFE/324B4E?text=ICON" alt="Flat icon 1" onerror="this.src='https://placehold.co/48x48/EEFCFE/324B4E?text=01'" class="w-11 h-11 rounded-xl object-cover border border-vera-teal/10" />
+            </div>
+            <p data-i18n="approach.p1" class="font-subtitle text-xl font-medium text-vera-teal leading-snug">
+              Financial support and access to education
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="group rounded-3xl bg-white border border-vera-teal/15 p-8 shadow-soft hover:border-vera-cyan transition-all">
+            <div class="flex items-center justify-between gap-3 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-vera-light flex items-center justify-center group-hover:bg-vera-cyan/25 transition-colors">
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                  <circle cx="13" cy="13" r="5" fill="#3ED1E1" />
+                  <circle cx="24" cy="15" r="4" stroke="#324B4E" stroke-width="2.2" />
+                  <path d="M5 29C5 24.5 8.5 21 13 21C17.5 21 21 24.5 21 29" stroke="#324B4E" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M21 28C21.5 24.8 23.8 23 26.5 23C29 23 31 24.8 31.5 28" stroke="#324B4E" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <img src="https://placehold.co/48x48/EEFCFE/324B4E?text=ICON" alt="Flat icon 2" onerror="this.src='https://placehold.co/48x48/EEFCFE/324B4E?text=02'" class="w-11 h-11 rounded-xl object-cover border border-vera-teal/10" />
+            </div>
+            <p data-i18n="approach.p2" class="font-subtitle text-xl font-medium text-vera-teal leading-snug">
+              Mentorship and professional development
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="group rounded-3xl bg-white border border-vera-teal/15 p-8 shadow-soft hover:border-vera-cyan transition-all">
+            <div class="flex items-center justify-between gap-3 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-vera-light flex items-center justify-center group-hover:bg-vera-cyan/25 transition-colors">
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                  <rect x="6" y="7" width="24" height="22" rx="4" stroke="#324B4E" stroke-width="2.2" />
+                  <path d="M18 11C19 15 20 16 24 17C20 18 19 19 18 23C17 19 16 18 12 17C16 16 17 15 18 11Z" fill="#3ED1E1" />
+                </svg>
+              </div>
+              <img src="https://placehold.co/48x48/EEFCFE/324B4E?text=ICON" alt="Flat icon 3" onerror="this.src='https://placehold.co/48x48/EEFCFE/324B4E?text=03'" class="w-11 h-11 rounded-xl object-cover border border-vera-teal/10" />
+            </div>
+            <p data-i18n="approach.p3" class="font-subtitle text-xl font-medium text-vera-teal leading-snug">
+              Creative spaces and opportunities for experimentation.
+            </p>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="group rounded-3xl bg-white border border-vera-teal/15 p-8 shadow-soft hover:border-vera-cyan transition-all">
+            <div class="flex items-center justify-between gap-3 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-vera-light flex items-center justify-center group-hover:bg-vera-cyan/25 transition-colors">
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="18" r="12" stroke="#324B4E" stroke-width="2.2" />
+                  <ellipse cx="18" cy="18" rx="5.5" ry="12" stroke="#3ED1E1" stroke-width="2.2" />
+                  <line x1="6" y1="18" x2="30" y2="18" stroke="#324B4E" stroke-width="2.2" />
+                </svg>
+              </div>
+              <img src="https://placehold.co/48x48/EEFCFE/324B4E?text=ICON" alt="Flat icon 4" onerror="this.src='https://placehold.co/48x48/EEFCFE/324B4E?text=04'" class="w-11 h-11 rounded-xl object-cover border border-vera-teal/10" />
+            </div>
+            <p data-i18n="approach.p4" class="font-subtitle text-xl font-medium text-vera-teal leading-snug">
+              International exposure and cultural exchange
+            </p>
+          </div>
+
+          <!-- Pillar 5 -->
+          <div class="group rounded-3xl bg-white border border-vera-teal/15 p-8 shadow-soft hover:border-vera-cyan transition-all">
+            <div class="flex items-center justify-between gap-3 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-vera-light flex items-center justify-center group-hover:bg-vera-cyan/25 transition-colors">
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                  <circle cx="10" cy="18" r="4" fill="#3ED1E1" />
+                  <circle cx="26" cy="10" r="4" stroke="#324B4E" stroke-width="2.2" />
+                  <circle cx="26" cy="26" r="4" stroke="#324B4E" stroke-width="2.2" />
+                  <line x1="13.8" y1="16" x2="22.2" y2="12" stroke="#324B4E" stroke-width="2.2" />
+                  <line x1="13.8" y1="20" x2="22.2" y2="24" stroke="#324B4E" stroke-width="2.2" />
+                </svg>
+              </div>
+              <img src="https://placehold.co/48x48/EEFCFE/324B4E?text=ICON" alt="Flat icon 5" onerror="this.src='https://placehold.co/48x48/EEFCFE/324B4E?text=05'" class="w-11 h-11 rounded-xl object-cover border border-vera-teal/10" />
+            </div>
+            <p data-i18n="approach.p5" class="font-subtitle text-xl font-medium text-vera-teal leading-snug">
+              Collaboration, networking and knowledge sharing
+            </p>
+          </div>
+
+          <!-- Pillar 6 -->
+          <div class="group rounded-3xl bg-white border border-vera-teal/15 p-8 shadow-soft hover:border-vera-cyan transition-all">
+            <div class="flex items-center justify-between gap-3 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-vera-light flex items-center justify-center group-hover:bg-vera-cyan/25 transition-colors">
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                  <path d="M18 6L21.2 13.5L29 14.3L23.1 19.6L24.8 27.5L18 23.4L11.2 27.5L12.9 19.6L7 14.3L14.8 13.5L18 6Z" fill="#3ED1E1" stroke="#324B4E" stroke-width="2" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <img src="https://placehold.co/48x48/EEFCFE/324B4E?text=ICON" alt="Flat icon 6" onerror="this.src='https://placehold.co/48x48/EEFCFE/324B4E?text=06'" class="w-11 h-11 rounded-xl object-cover border border-vera-teal/10" />
+            </div>
+            <p data-i18n="approach.p6" class="font-subtitle text-xl font-medium text-vera-teal leading-snug">
+              Platforms for showcasing and celebrating creative work.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. WHERE WE WORK (EUROPE, NORTH & SOUTH AMERICA, AFRICA)              -->
+    <!-- ===================================================================== -->
+    <section id="where-we-work" class="relative py-20 sm:py-28 bg-[#F7FDFE] border-y border-vera-teal/10 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center mb-12 reveal-up">
+          <span data-i18n="where.eyebrow" class="inline-block font-heading font-bold text-xs uppercase tracking-[0.22em] text-vera-cyanHover mb-3">
+            Where we work
+          </span>
+          <h1 data-i18n="where.h1" class="font-heading font-extrabold text-3xl sm:text-5xl text-vera-teal tracking-tight mb-3">
+            Where we work
+          </h1>
+          <h2 data-i18n="where.h2" class="font-subtitle text-xl sm:text-2xl text-vera-cyanHover font-normal mb-6">
+            Global perspectives. Local roots.
+          </h2>
+          <div class="space-y-4 font-body text-xl text-vera-teal/90 leading-relaxed text-left sm:text-center">
+            <p data-i18n="where.p1">
+              Fundación Vera works across borders to discover and support creative talent wherever it exists. Our international presence connects Europe, Africa and the Americas through initiatives and partnerships that encourage collaboration and cultural exchange.
+            </p>
+            <p data-i18n="where.p2">
+              While creativity is a universal language, we believe that meaningful support starts with understanding the communities, cultures and contexts in which it develops.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Global Network Map (Europe, Americas, Africa) -->
+        <div class="rounded-3xl bg-white border border-vera-teal/15 p-6 sm:p-8 shadow-soft mb-10 reveal-up">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+            <div class="flex items-center gap-3">
+              <img src="https://placehold.co/96x56/EEFCFE/324B4E?text=PDF+P12+IMG" alt="Where we work image reference" onerror="this.src='https://placehold.co/96x56/EEFCFE/324B4E?text=Global'" class="w-24 h-14 object-cover rounded-xl border border-vera-cyan/30 shrink-0" />
+              <div>
+                <div data-i18n="where.mapBadge" class="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-vera-cyanHover">
+                  Interactive Network Map
+                </div>
+                <div id="map-active-label" class="font-subtitle text-lg text-vera-teal font-semibold">
+                  Europe — Anchored in Spain & across the region
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="selectMapRegion('europe')" id="map-btn-europe" class="px-3.5 py-1.5 rounded-full font-heading text-xs font-bold uppercase tracking-wider bg-vera-teal text-white transition-all">
+                <span data-i18n="where.r1Title">Europe</span>
+              </button>
+              <button type="button" onclick="selectMapRegion('americas')" id="map-btn-americas" class="px-3.5 py-1.5 rounded-full font-heading text-xs font-bold uppercase tracking-wider bg-vera-light text-vera-teal hover:bg-vera-cyan/25 transition-all">
+                <span data-i18n="where.r2Title">North & South America</span>
+              </button>
+              <button type="button" onclick="selectMapRegion('africa')" id="map-btn-africa" class="px-3.5 py-1.5 rounded-full font-heading text-xs font-bold uppercase tracking-wider bg-vera-light text-vera-teal hover:bg-vera-cyan/25 transition-all">
+                <span data-i18n="where.r3Title">Africa</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-8 rounded-2xl bg-[#EEFCFE]/65 border border-vera-teal/10 p-3 sm:p-4 overflow-hidden">
+              <svg class="w-full h-auto max-h-72" viewBox="0 0 800 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fundación Vera global network map">
+                <!-- Latitude / Longitude Grid -->
+                <g stroke="#324B4E" stroke-opacity="0.09" stroke-width="1">
+                  <line x1="0" y1="90" x2="800" y2="90" />
+                  <line x1="0" y1="180" x2="800" y2="180" />
+                  <line x1="0" y1="270" x2="800" y2="270" />
+                  <line x1="200" y1="0" x2="200" y2="360" />
+                  <line x1="400" y1="0" x2="400" y2="360" />
+                  <line x1="600" y1="0" x2="600" y2="360" />
+                </g>
+
+                <!-- Simplified Continent Silhouettes -->
+                <!-- North & South America -->
+                <path id="map-shape-americas" d="M115 58 L235 55 L268 95 L220 155 L245 182 L318 205 L290 278 L242 332 L212 315 L224 235 L195 188 L155 142 L105 110 Z" fill="#C9EFF4" stroke="#324B4E" stroke-width="1.5" class="cursor-pointer transition-colors" onclick="selectMapRegion('americas')" />
+
+                <!-- Europe -->
+                <path id="map-shape-europe" d="M372 62 L468 56 L495 96 L465 138 L415 142 L375 126 L362 92 Z" fill="#C9EFF4" stroke="#324B4E" stroke-width="1.5" class="cursor-pointer transition-colors" onclick="selectMapRegion('europe')" />
+
+                <!-- Africa -->
+                <path id="map-shape-africa" d="M368 154 L452 152 L498 192 L475 278 L425 325 L392 312 L372 232 L342 195 Z" fill="#C9EFF4" stroke="#324B4E" stroke-width="1.5" class="cursor-pointer transition-colors" onclick="selectMapRegion('africa')" />
+
+                <!-- Asia / Rest of World Backdrop -->
+                <path d="M515 65 L685 68 L715 138 L645 198 L535 178 L508 118 Z" fill="#E1F5F8" stroke="#324B4E" stroke-opacity="0.25" stroke-width="1.2" />
+
+                <!-- Connection Arcs -->
+                <path d="M210 130 Q305 55 405 105" stroke="#324B4E" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="5 5" fill="none" />
+                <path d="M405 105 Q445 145 418 205" stroke="#324B4E" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="5 5" fill="none" />
+                <path d="M255 235 Q340 245 418 205" stroke="#324B4E" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="5 5" fill="none" />
+
+                <!-- Pin: Americas -->
+                <g class="cursor-pointer" onclick="selectMapRegion('americas')">
+                  <circle id="pin-ring-americas" cx="215" cy="132" r="14" fill="#3ED1E1" fill-opacity="0.25" />
+                  <circle id="pin-dot-americas" cx="215" cy="132" r="7" fill="#324B4E" stroke="#3ED1E1" stroke-width="2.5" />
+                  <text x="215" y="160" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#324B4E">AMERICAS</text>
+                </g>
+
+                <!-- Pin: Europe (Madrid) -->
+                <g class="cursor-pointer" onclick="selectMapRegion('europe')">
+                  <circle id="pin-ring-europe" cx="405" cy="105" r="16" fill="#3ED1E1" fill-opacity="0.35" />
+                  <circle id="pin-dot-europe" cx="405" cy="105" r="7.5" fill="#324B4E" stroke="#3ED1E1" stroke-width="2.5" />
+                  <text x="405" y="82" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#324B4E">EUROPE</text>
+                </g>
+
+                <!-- Pin: Africa -->
+                <g class="cursor-pointer" onclick="selectMapRegion('africa')">
+                  <circle id="pin-ring-africa" cx="418" cy="205" r="14" fill="#3ED1E1" fill-opacity="0.25" />
+                  <circle id="pin-dot-africa" cx="418" cy="205" r="7" fill="#324B4E" stroke="#3ED1E1" stroke-width="2.5" />
+                  <text x="418" y="234" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#324B4E">AFRICA</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="lg:col-span-4 rounded-2xl bg-[#F7FDFE] border border-vera-teal/10 p-5 space-y-3">
+              <div id="map-detail-region" class="font-heading font-extrabold text-lg text-vera-teal">
+                Europe
+              </div>
+              <p id="map-detail-text" class="font-body text-lg text-vera-teal/90 leading-relaxed">
+                Our European network is anchored in Spain and extends across the region. We work with creative communities, educational institutions and cultural partners to support talent and facilitate international opportunities.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7B. GET INVOLVED SECTION                                              -->
+    <!-- ===================================================================== -->
+    <section id="get-involved" class="py-20 sm:py-24 bg-white border-b border-vera-teal/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-vera-light/85 border border-vera-teal/15 p-8 sm:p-12 shadow-soft reveal-up">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <span data-i18n="involved.eyebrow" class="inline-block font-heading font-bold text-xs uppercase tracking-[0.22em] text-vera-cyanHover">
+                Get involved
+              </span>
+              <h1 data-i18n="involved.h1" class="font-heading font-extrabold text-3xl sm:text-4xl text-vera-teal">
+                Get involved
+              </h1>
+              <h2 data-i18n="involved.h2" class="font-subtitle text-xl sm:text-2xl text-vera-teal/90">
+                Creativity is a collective effort.
+              </h2>
+              <p data-i18n="involved.p1" class="font-body text-xl text-vera-teal/90 leading-relaxed">
+                Supporting creative talent is about more than good ideas. It takes people, partnerships and a shared commitment to making opportunities possible.
+              </p>
+              <p data-i18n="involved.p2" class="font-body text-xl text-vera-teal/90 leading-relaxed">
+                Whether you're an individual, institution, company or cultural organization, there are many ways to become part of the Fundación Vera community.
+              </p>
+              <div class="pt-2">
+                <a href="#contact" data-i18n="involved.cta" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-vera-teal hover:bg-vera-cyan text-white hover:text-vera-teal font-heading font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-sm">
+                  Get involved
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl bg-white border border-vera-teal/10 p-6 sm:p-7 shadow-sm">
+                <h3 data-i18n="involved.waysTitle" class="font-heading font-bold text-xs uppercase tracking-[0.18em] text-vera-cyanHover mb-4">
+                  Ways to get involved:
+                </h3>
+                <ul class="space-y-3 font-body text-xl text-vera-teal">
+                  <li class="flex items-center gap-3"><span class="text-vera-cyan font-bold">✦</span><span data-i18n="involved.w1">Donate to support our work</span></li>
+                  <li class="flex items-center gap-3"><span class="text-vera-cyan font-bold">✦</span><span data-i18n="involved.w2">Become a partner</span></li>
+                  <li class="flex items-center gap-3"><span class="text-vera-cyan font-bold">✦</span><span data-i18n="involved.w3">Become a mentor</span></li>
+                  <li class="flex items-center gap-3"><span class="text-vera-cyan font-bold">✦</span><span data-i18n="involved.w4">Host a creative opportunity</span></li>
+                  <li class="flex items-center gap-3"><span class="text-vera-cyan font-bold">✦</span><span data-i18n="involved.w5">Join our network</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. CONNECT WITH US (WITH SEARCHABLE GLOBAL COUNTRY CODE & FLAG SELECTOR) -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="py-20 sm:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start reveal-up">
+          <!-- Left Editorial Intro -->
+          <div class="lg:col-span-5 space-y-6">
+            <span data-i18n="contact.eyebrow" class="inline-block font-heading font-bold text-xs uppercase tracking-[0.22em] text-vera-cyanHover">
+              Connect with us!
+            </span>
+            <h1 data-i18n="contact.h1" class="font-heading font-extrabold text-3xl sm:text-5xl text-vera-teal tracking-tight">
+              Connect with us!
+            </h1>
+            <h2 data-i18n="contact.h2" class="font-subtitle text-xl sm:text-2xl text-vera-teal font-normal leading-relaxed">
+              Wherever creativity takes you, we're ready to connect.
+            </h2>
+            <p data-i18n="contact.body" class="font-body text-xl text-vera-teal/90 leading-relaxed">
+              Are you a creative professional, institution or organization interested in working with us? Or, are you interested in applying for a grant, exploring a partnership or becoming part of our creative network? We'd love to hear from you. Get in touch and tell us what you're working on or how you'd like to collaborate.
+            </p>
+
+            <!-- Flat-Icon Info Blocks: Email & Find us on -->
+            <div class="pt-4 space-y-4">
+              <div class="flex items-center gap-4 p-4 rounded-2xl bg-[#F7FDFE] border border-vera-teal/15">
+                <div class="w-11 h-11 rounded-xl bg-vera-light flex items-center justify-center text-vera-teal shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <img src="https://placehold.co/40x40/EEFCFE/324B4E?text=FLAT" alt="Email flat icon" onerror="this.src='https://placehold.co/40x40/EEFCFE/324B4E?text=@'" class="w-10 h-10 rounded-lg object-cover border border-vera-teal/10 shrink-0" />
+                <div>
+                  <div data-i18n="contact.emailLabel" class="font-heading text-[11px] font-bold uppercase tracking-wider text-vera-tealMuted">Email</div>
+                  <div class="font-heading font-bold text-sm text-vera-teal">contact@fundacionvera.org</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 rounded-2xl bg-[#F7FDFE] border border-vera-teal/15">
+                <div class="w-11 h-11 rounded-xl bg-vera-light flex items-center justify-center text-vera-teal shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <img src="https://placehold.co/40x40/EEFCFE/324B4E?text=FLAT" alt="Location flat icon" onerror="this.src='https://placehold.co/40x40/EEFCFE/324B4E?text=MAP'" class="w-10 h-10 rounded-lg object-cover border border-vera-teal/10 shrink-0" />
+                <div>
+                  <div data-i18n="contact.addressLabel" class="font-heading text-[11px] font-bold uppercase tracking-wider text-vera-tealMuted">Find us on</div>
+                  <div data-i18n="contact.addressValue" class="font-heading font-bold text-sm text-vera-teal">Calle de Lira, 8 (28007) Madrid</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Contact Form -->
+          <div class="lg:col-span-7">
+            <div class="rounded-3xl bg-vera-light/60 border border-vera-teal/15 p-7 sm:p-10 shadow-soft">
+              <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-6" novalidate>
+                <div class="grid sm:grid-cols-2 gap-6">
+                  <!-- Full Name -->
+                  <div>
+                    <label for="contact-name" data-i18n="form.nameLabel" class="block font-heading font-bold text-xs uppercase tracking-wider text-vera-teal mb-2">
+                      Full name *
+                    </label>
+                    <input type="text" id="contact-name" required data-i18n-placeholder="form.namePlaceholder" placeholder="Full name" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-vera-teal/20 focus:border-vera-cyan focus:ring-2 focus:ring-vera-cyan/30 outline-none font-body text-lg text-vera-teal transition-all" />
+                  </div>
+
+                  <!-- Email Address -->
+                  <div>
+                    <label for="contact-email" data-i18n="form.emailLabel" class="block font-heading font-bold text-xs uppercase tracking-wider text-vera-teal mb-2">
+                      Email address *
+                    </label>
+                    <input type="email" id="contact-email" required data-i18n-placeholder="form.emailPlaceholder" placeholder="Email address" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-vera-teal/20 focus:border-vera-cyan focus:ring-2 focus:ring-vera-cyan/30 outline-none font-body text-lg text-vera-teal transition-all" />
+                  </div>
+                </div>
+
+                <!-- Phone with Searchable Global Country Code & Flag Selector -->
+                <div>
+                  <label for="contact-phone" data-i18n="form.phoneLabel" class="block font-heading font-bold text-xs uppercase tracking-wider text-vera-teal mb-2">
+                    Phone number (optional)
+                  </label>
+                  <div class="relative flex items-stretch gap-2" id="country-selector-wrapper">
+                    <!-- Custom Country Dropdown Button -->
+                    <button type="button" id="country-dropdown-btn" onclick="toggleCountryDropdown()" class="inline-flex items-center gap-2 px-3.5 py-3.5 rounded-2xl bg-white border border-vera-teal/20 hover:border-vera-cyan focus:outline-none focus:ring-2 focus:ring-vera-cyan/30 font-heading text-xs sm:text-sm font-bold text-vera-teal shrink-0 transition-all" aria-haspopup="listbox" aria-expanded="false">
+                      <span id="selected-flag" class="text-lg leading-none">🇪🇸</span>
+                      <span id="selected-dial">+34</span>
+                      <svg class="w-4 h-4 text-vera-tealMuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+
+                    <!-- Phone Number Input -->
+                    <input type="tel" id="contact-phone" data-i18n-placeholder="form.phonePlaceholder" placeholder="600 000 000" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-vera-teal/20 focus:border-vera-cyan focus:ring-2 focus:ring-vera-cyan/30 outline-none font-body text-lg text-vera-teal transition-all" />
+
+                    <!-- Searchable Country List Popover -->
+                    <div id="country-dropdown-menu" class="hidden absolute left-0 top-full mt-2 w-72 sm:w-80 rounded-2xl bg-white border border-vera-teal/15 shadow-card z-30 overflow-hidden">
+                      <div class="p-2.5 border-b border-vera-teal/10 bg-vera-light/60">
+                        <input type="text" id="country-search-input" oninput="filterCountries(this.value)" data-i18n-placeholder="form.countrySearch" placeholder="Search country or code..." class="w-full px-3 py-2 rounded-xl bg-white border border-vera-teal/15 text-sm font-heading text-vera-teal focus:outline-none focus:border-vera-cyan" />
+                      </div>
+                      <ul id="country-list" role="listbox" class="max-h-60 overflow-y-auto divide-y divide-vera-teal/5">
+                        <!-- Populated dynamically via JS -->
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Topic / Inquiry Type -->
+                <div>
+                  <label for="contact-topic" data-i18n="form.topicLabel" class="block font-heading font-bold text-xs uppercase tracking-wider text-vera-teal mb-2">
+                    Topic / Inquiry type
+                  </label>
+                  <select id="contact-topic" class="vera-select w-full px-4 py-3.5 rounded-2xl bg-white border border-vera-teal/20 focus:border-vera-cyan focus:ring-2 focus:ring-vera-cyan/30 outline-none font-body text-lg text-vera-teal transition-all">
+                    <option value="General inquiry" data-i18n="topics.general">General inquiry</option>
+                    <option value="The Creator's Grant" data-i18n="topics.grant">The Creator's Grant</option>
+                    <option value="The Creator Fund" data-i18n="topics.fund">The Creator Fund</option>
+                    <option value="Exhibition & Presentation Grants" data-i18n="topics.exhibition">Exhibition & Presentation Grants</option>
+                    <option value="Creative Residencies" data-i18n="topics.residency">Creative Residencies</option>
+                    <option value="Partnerships & Press" data-i18n="topics.partnerships">Partnerships & Press</option>
+                    <option value="Brochure request" data-i18n="topics.brochure">Brochure request</option>
+                  </select>
+                </div>
+
+                <!-- Message Textarea -->
+                <div>
+                  <label for="contact-message" data-i18n="form.messageLabel" class="block font-heading font-bold text-xs uppercase tracking-wider text-vera-teal mb-2">
+                    Message *
+                  </label>
+                  <textarea id="contact-message" rows="4" required data-i18n-placeholder="form.messagePlaceholder" placeholder="Tell us a little about your idea, question, or project" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-vera-teal/20 focus:border-vera-cyan focus:ring-2 focus:ring-vera-cyan/30 outline-none font-body text-lg text-vera-teal transition-all"></textarea>
+                </div>
+
+                <!-- Validation Error Banner -->
+                <div id="contact-error" class="hidden rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-sm font-heading font-semibold text-red-700"></div>
+
+                <!-- Submit CTA -->
+                <div class="pt-1">
+                  <button type="submit" data-i18n="form.submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-vera-teal hover:bg-vera-cyan text-white hover:text-vera-teal font-heading font-extrabold text-xs sm:text-sm uppercase tracking-widest shadow-card transition-all">
+                    Send message
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Rich Bilingual Confirmation Feedback -->
+              <div id="contact-success" class="hidden text-center py-8 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-vera-cyan/25 text-vera-teal mx-auto flex items-center justify-center">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <h3 data-i18n="form.successTitle" class="font-heading font-extrabold text-2xl text-vera-teal">
+                  Message received!
+                </h3>
+                <p data-i18n="form.successBody" class="font-body text-xl text-vera-teal/90 max-w-md mx-auto">
+                  Thank you for reaching out to Fundación Vera. Our team will review your message and respond shortly.
+                </p>
+                <button type="button" onclick="resetContactForm()" data-i18n="form.sendAnother" class="mt-2 px-6 py-2.5 rounded-full bg-white border border-vera-teal/20 font-heading text-xs font-bold uppercase tracking-wider text-vera-teal hover:border-vera-cyan transition-all">
+                  Send another message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 9. FOOTER (DEEP TEAL #324B4E WITH DARK-MODE LOGO VARIANT)             -->
+  <!-- ===================================================================== -->
+  <footer class="bg-vera-teal text-vera-light border-t border-vera-light/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-vera-light/15 items-start">
+        <!-- Logo & Tagline -->
+        <div class="md:col-span-5 space-y-5">
+          <a href="#top" class="inline-flex items-center gap-3.5 group" aria-label="Fundación Vera Top">
+            <img src="Logo.png" alt="Fundación Vera" class="h-16 w-auto shrink-0">
+          </a>
+
+          <p data-i18n="footer.mission" class="font-body text-lg text-vera-light/85 max-w-sm leading-relaxed">
+            An international charitable foundation dedicated to supporting creative talent, advancing artistic and intellectual exploration, and making opportunities accessible worldwide.
+          </p>
+        </div>
+
+        <!-- Quick Anchor Links -->
+        <div class="md:col-span-4 space-y-3">
+          <h3 data-i18n="footer.navTitle" class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-vera-cyan mb-4">
+            Navigation
+          </h3>
+          <ul class="space-y-2.5 font-heading text-xs font-semibold uppercase tracking-wider">
+            <li><a href="#who-we-are" data-i18n="nav.who" class="text-vera-light/85 hover:text-vera-cyan transition-colors">Who we are</a></li>
+            <li><a href="#what-we-do" data-i18n="nav.what" class="text-vera-light/85 hover:text-vera-cyan transition-colors">What we do</a></li>
+            <li><a href="#our-approach" data-i18n="nav.approach" class="text-vera-light/85 hover:text-vera-cyan transition-colors">Our approach</a></li>
+            <li><a href="#where-we-work" data-i18n="nav.where" class="text-vera-light/85 hover:text-vera-cyan transition-colors">Where we work</a></li>
+            <li><a href="#get-involved" data-i18n="nav.involved" class="text-vera-light/85 hover:text-vera-cyan transition-colors">Get involved</a></li>
+            <li><a href="#contact" data-i18n="nav.contact" class="text-vera-light/85 hover:text-vera-cyan transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Social Links & Donate Trigger -->
+        <div class="md:col-span-3 space-y-5">
+          <h3 data-i18n="footer.connectTitle" class="font-heading font-bold text-xs uppercase tracking-[0.2em] text-vera-cyan">
+            Connect & Support
+          </h3>
+          <div class="flex items-center gap-3">
+            <!-- Instagram -->
+            <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-vera-cyan text-white hover:text-vera-teal flex items-center justify-center transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#contact" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-white/10 hover:bg-vera-cyan text-white hover:text-vera-teal flex items-center justify-center transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <!-- X / Twitter -->
+            <a href="#contact" aria-label="X" class="w-10 h-10 rounded-full bg-white/10 hover:bg-vera-cyan text-white hover:text-vera-teal flex items-center justify-center transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#contact" aria-label="YouTube" class="w-10 h-10 rounded-full bg-white/10 hover:bg-vera-cyan text-white hover:text-vera-teal flex items-center justify-center transition-all">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+
+          <button type="button" onclick="openDonateModal()" data-i18n="nav.donate" class="w-full py-3 rounded-full bg-vera-cyan hover:bg-vera-cyanHover text-vera-teal font-heading font-extrabold text-xs uppercase tracking-widest transition-all">
+            DONATE
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-heading text-vera-light/70">
+        <p data-i18n="footer.copyright">© 2026 Fundación Vera. All rights reserved.</p>
+        <p data-i18n="footer.tagline">Sparking creativity worldwide · English & Español</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: DONATION MODAL                                               -->
+  <!-- ===================================================================== -->
+  <div id="donate-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-vera-tealDeep/70 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-lg rounded-3xl bg-white p-7 sm:p-9 shadow-2xl border border-vera-teal/15">
+      <button type="button" onclick="closeDonateModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-vera-light hover:bg-vera-cyan/30 text-vera-teal flex items-center justify-center transition-colors" aria-label="Close modal">
+        ✕
+      </button>
+
+      <div id="donate-form-view">
+        <span data-i18n="donate.eyebrow" class="font-heading font-bold text-[11px] uppercase tracking-[0.2em] text-vera-cyanHover">
+          Support Fundación Vera
+        </span>
+        <h3 data-i18n="donate.title" class="font-heading font-extrabold text-2xl sm:text-3xl text-vera-teal mt-1 mb-2">
+          Spark the next creative breakthrough.
+        </h3>
+        <p data-i18n="donate.subtitle" class="font-body text-lg text-vera-teal/85 mb-6">
+          100% of your contribution directly fuels scholarships, creative grants, and international residencies.
+        </p>
+
+        <!-- Frequency Toggle -->
+        <div class="grid grid-cols-2 gap-2 p-1.5 rounded-full bg-vera-light mb-6">
+          <button type="button" id="freq-once" onclick="setDonateFreq('once')" data-i18n="donate.once" class="py-2 rounded-full bg-vera-teal text-white font-heading text-xs font-bold uppercase tracking-wider transition-all">
+            One-time
+          </button>
+          <button type="button" id="freq-monthly" onclick="setDonateFreq('monthly')" data-i18n="donate.monthly" class="py-2 rounded-full text-vera-teal font-heading text-xs font-bold uppercase tracking-wider transition-all">
+            Monthly
+          </button>
+        </div>
+
+        <!-- Preset Amounts -->
+        <div class="grid grid-cols-4 gap-2.5 mb-5">
+          <button type="button" onclick="selectAmount(25)" class="donate-amt-btn py-3 rounded-2xl border border-vera-teal/20 font-heading font-bold text-sm text-vera-teal hover:border-vera-cyan transition-all">$25</button>
+          <button type="button" onclick="selectAmount(50)" class="donate-amt-btn py-3 rounded-2xl border-2 border-vera-cyan bg-vera-light font-heading font-extrabold text-sm text-vera-teal transition-all">$50</button>
+          <button type="button" onclick="selectAmount(150)" class="donate-amt-btn py-3 rounded-2xl border border-vera-teal/20 font-heading font-bold text-sm text-vera-teal hover:border-vera-cyan transition-all">$150</button>
+          <button type="button" onclick="selectAmount(500)" class="donate-amt-btn py-3 rounded-2xl border border-vera-teal/20 font-heading font-bold text-sm text-vera-teal hover:border-vera-cyan transition-all">$500</button>
+        </div>
+
+        <!-- Custom Amount -->
+        <div class="mb-6">
+          <label for="donate-custom" data-i18n="donate.customLabel" class="block font-heading text-[11px] font-bold uppercase tracking-wider text-vera-tealMuted mb-1.5">
+            Or enter custom amount (USD)
+          </label>
+          <input type="number" id="donate-custom" value="50" min="1" class="w-full px-4 py-3 rounded-2xl bg-vera-light/60 border border-vera-teal/20 font-heading font-bold text-base text-vera-teal focus:outline-none focus:border-vera-cyan" />
+        </div>
+
+        <button type="button" onclick="submitDonation()" data-i18n="donate.confirmBtn" class="w-full py-4 rounded-full bg-vera-cyan hover:bg-vera-cyanHover text-vera-teal font-heading font-extrabold text-xs uppercase tracking-widest shadow-glow transition-all">
+          Complete contribution
+        </button>
+      </div>
+
+      <div id="donate-success-view" class="hidden text-center py-6 space-y-4">
+        <div class="w-16 h-16 rounded-full bg-vera-cyan/25 text-vera-teal mx-auto flex items-center justify-center text-2xl font-bold">✦</div>
+        <h3 data-i18n="donate.thanksTitle" class="font-heading font-extrabold text-2xl text-vera-teal">
+          Thank you for your generosity!
+        </h3>
+        <p data-i18n="donate.thanksBody" class="font-body text-xl text-vera-teal/90">
+          Your support helps bring creative education, residencies, and exhibitions to emerging talents worldwide.
+        </p>
+        <button type="button" onclick="closeDonateModal()" data-i18n="modal.close" class="px-7 py-3 rounded-full bg-vera-teal text-white font-heading text-xs font-bold uppercase tracking-wider">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: BROCHURE REQUEST MODAL                                       -->
+  <!-- ===================================================================== -->
+  <div id="brochure-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-vera-tealDeep/70 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-lg rounded-3xl bg-white p-7 sm:p-9 shadow-2xl border border-vera-teal/15">
+      <button type="button" onclick="closeBrochureModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-vera-light hover:bg-vera-cyan/30 text-vera-teal flex items-center justify-center transition-colors" aria-label="Close modal">
+        ✕
+      </button>
+
+      <div id="brochure-form-view">
+        <span data-i18n="brochure.eyebrow" class="font-heading font-bold text-[11px] uppercase tracking-[0.2em] text-vera-cyanHover">
+          Program Information Dossier
+        </span>
+        <h3 data-i18n="brochure.title" class="font-heading font-extrabold text-2xl text-vera-teal mt-1 mb-2">
+          Request Program Brochure
+        </h3>
+        <p data-i18n="brochure.subtitle" class="font-body text-lg text-vera-teal/85 mb-5">
+          Receive the full eligibility guidelines, timeline, and application checklist directly in your inbox.
+        </p>
+
+        <form onsubmit="submitBrochureRequest(event)" class="space-y-4">
+          <div>
+            <label for="brochure-program" data-i18n="brochure.programLabel" class="block font-heading text-xs font-bold uppercase tracking-wider text-vera-teal mb-1.5">
+              Selected Program
+            </label>
+            <select id="brochure-program" class="w-full px-4 py-3 rounded-2xl bg-vera-light/70 border border-vera-teal/20 font-heading font-bold text-xs text-vera-teal focus:outline-none focus:border-vera-cyan">
+              <option value="The Creator's Grant">The Creator's Grant</option>
+              <option value="The Creator Fund">The Creator Fund</option>
+              <option value="Exhibition & Presentation Grants">Exhibition & Presentation Grants</option>
+              <option value="Creative Residencies">Creative Residencies</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="brochure-name" data-i18n="form.nameLabel" class="block font-heading text-xs font-bold uppercase tracking-wider text-vera-teal mb-1.5">
+              Full name *
+            </label>
+            <input type="text" id="brochure-name" required class="w-full px-4 py-3 rounded-2xl bg-white border border-vera-teal/20 font-body text-lg text-vera-teal focus:outline-none focus:border-vera-cyan" />
+          </div>
+
+          <div>
+            <label for="brochure-email" data-i18n="form.emailLabel" class="block font-heading text-xs font-bold uppercase tracking-wider text-vera-teal mb-1.5">
+              Email address *
+            </label>
+            <input type="email" id="brochure-email" required class="w-full px-4 py-3 rounded-2xl bg-white border border-vera-teal/20 font-body text-lg text-vera-teal focus:outline-none focus:border-vera-cyan" />
+          </div>
+
+          <button type="submit" data-i18n="brochure.submitBtn" class="w-full py-4 rounded-full bg-vera-teal hover:bg-vera-cyan text-white hover:text-vera-teal font-heading font-extrabold text-xs uppercase tracking-widest transition-all">
+            Send PDF Brochure
+          </button>
+        </form>
+      </div>
+
+      <div id="brochure-success-view" class="hidden text-center py-6 space-y-4">
+        <div class="w-16 h-16 rounded-full bg-vera-cyan/25 text-vera-teal mx-auto flex items-center justify-center text-2xl font-bold">✓</div>
+        <h3 data-i18n="brochure.thanksTitle" class="font-heading font-extrabold text-2xl text-vera-teal">
+          Brochure on its way!
+        </h3>
+        <p data-i18n="brochure.thanksBody" class="font-body text-xl text-vera-teal/90">
+          We have sent the complete program brochure to your email address.
+        </p>
+        <button type="button" onclick="closeBrochureModal()" data-i18n="modal.close" class="px-7 py-3 rounded-full bg-vera-teal text-white font-heading text-xs font-bold uppercase tracking-wider">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: BILINGUAL DICTIONARY, COUNTRY CODES, PARALLAX & MODALS    -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. COMPLETE BILINGUAL TRANSLATION DICTIONARY (EN / ES)
+    // -----------------------------------------------------------------------
+    const translations = {
+      en: {
+        'nav.who': 'Who we are',
+        'nav.what': 'What we do',
+        'nav.approach': 'Our approach',
+        'nav.where': 'Where we work',
+        'nav.involved': 'Get involved',
+        'nav.contact': 'Contact',
+        'nav.donate': 'DONATE',
+
+        'hero.badge': 'International Charitable Foundation',
+        'hero.h1': 'Sparking creativity around the world.',
+        'hero.h2': 'We invest in creative talent and ideas, making opportunities accessible to people shaping the world through imagination, innovation and expression.',
+        'hero.ctaPrimary': 'Discover what we do',
+        'hero.ctaDonate': 'Donate',
+        'hero.cardTag': 'Scholarships · Grants · Residencies',
+
+        'intro.eyebrow': 'Our Purpose',
+        'intro.h1': 'Creativity has the power to change the world',
+        'intro.p1': 'At Fundación Vera, we believe creativity is one of our greatest resources. It brings people together, challenges convention and helps us imagine new possibilities. We are an international charitable foundation dedicated to supporting creative talent, advancing artistic and intellectual exploration, and making opportunities accessible to people with the vision and determination to make a difference.',
+        'intro.p2': 'From scholarships and research grants to exhibitions, creative residencies and collaborative initiatives, we help turn potential into possibility.',
+        'intro.refBadge': 'Creative Ecosystem',
+        'intro.refText': 'Scholarships · Research Grants · Exhibitions · Residencies',
+        'intro.cta': 'Get to know us',
+
+        'impact.eyebrow': 'Our impact',
+        'impact.h1': 'Creativity in motion',
+        'impact.body': 'Our work is built around people and ideas. Every scholarship awarded and project supported contributes to a more diverse and dynamic creative landscape.',
+        'impact.stat1': 'creative talents supported',
+        'impact.stat2': 'scholarships and grants awarded',
+        'impact.stat3': 'countries reached',
+        'impact.stat4': 'creative disciplines represented',
+
+        'who.eyebrow': 'Who we are',
+        'who.h1': 'Who we are',
+        'who.subtitle': 'A world of ideas. A world of possibilities.',
+        'who.p1': 'As an independent charitable foundation, Fundación Vera works internationally to support creative talent and expand access to opportunities in the arts, writing, culture, design, research and other creative disciplines.',
+        'who.p2': 'We believe that talent exists everywhere, but opportunity does not.',
+        'who.p3': 'Our purpose is to help bridge that gap by providing resources, support and meaningful connections to people whose creativity deserves the chance to grow. Through education, funding, collaboration and cultural exchange, we champion people and initiatives that enrich communities and contribute to a more imaginative world.',
+        'who.refNote': 'Independent international philanthropy across arts, writing, culture, design & research.',
+        'who.missionTitle': 'Mission',
+        'who.missionBody': 'To empower creative talent around the world by providing access to education, funding, resources and opportunities that enable creatives to develop their potential, bring ideas to life and make meaningful contributions to society.',
+        'who.visionTitle': 'Vision',
+        'who.visionBody': 'A world where creativity knows no boundaries, talent isn\'t limited by circumstance, and everyone has the opportunity to pursue their ideas and imagination.',
+        'who.valuesTitle': 'Values',
+
+        'values.v1Title': 'Creativity without borders',
+        'values.v1Body': 'We celebrate diverse perspectives, disciplines and cultures.',
+        'values.v2Title': 'Equal opportunity',
+        'values.v2Body': 'We strive to democratize access to creative education, resources and opportunities.',
+        'values.v3Title': 'Curiosity and exploration',
+        'values.v3Body': 'We encourage experimentation, independent thinking and the courage to explore new possibilities.',
+        'values.v4Title': 'Collaboration and connection',
+        'values.v4Body': 'We believe creativity thrives when people share knowledge, exchange ideas and work across disciplines and cultures.',
+        'values.v5Title': 'Integrity and accountability',
+        'values.v5Body': 'We\'re committed to transparency, responsible stewardship of resources and meaningful, measurable impact.',
+        'values.v6Title': 'Lasting impact',
+        'values.v6Body': 'We support creative journeys and initiatives with the potential to enrich individuals, communities and society over the long term.',
+
+        'what.eyebrow': 'What we do',
+        'what.h1': 'Turning creative potential into opportunity.',
+        'what.body': 'We support creativity at every stage of the journey, from the first spark of an idea to the development of ambitious projects and established creative practices. Through scholarships, grants, mentorship and international platforms, we help talented creatives access the resources, networks and opportunities they need to move forward.',
+        'what.filterAll': 'All Programs (4)',
+
+        'prog1.title': 'The Creator\'s Grant',
+        'prog1.subtitle': 'Two years to learn, explore and create.',
+        'prog1.p1': 'The Creator\'s Grant is Fundación Vera\'s flagship scholarship program, designed to support talented individuals pursuing postgraduate creative education or undertaking independent research projects.',
+        'prog1.p2': 'Over a two-year period, selected recipients receive financial support to pursue a master\'s degree in a creative discipline or develop a research project that advances creative knowledge, practice or innovation. Beyond financial assistance, the program seeks to connect recipients with mentors, creative communities and opportunities to share their work internationally.',
+        'prog1.listHeading': 'What it supports:',
+        'prog1.b1': 'Tuition and associated educational expenses.',
+        'prog1.b2': 'Research and project development.',
+        'prog1.b3': 'Creative materials, tools and equipment.',
+        'prog1.b4': 'Travel and participation in relevant academic or cultural events.',
+        'prog1.b5': 'Mentorship and professional development.',
+        'prog1.b6': 'Opportunities to present and publish work.',
+
+        'prog2.title': 'The Creator Fund',
+        'prog2.subtitle': 'Big ideas deserve the chance to happen.',
+        'prog2.p1': 'The Creator Fund provides financial support to individuals, collectives and independent creative initiatives that aim to develop original ideas, experiment with new approaches, acquire creative resources, and bring meaningful projects to life. From early-stage concepts to ambitious works in progress, the fund helps bridge the gap between inspiration and execution.',
+        'prog2.p2': 'Eligible projects may span visual arts, design, architecture, photography, film, literature, music, performing arts, digital media, interdisciplinary research and emerging creative practices.',
+        'prog2.listHeading': 'Support may include:',
+        'prog2.b1': 'Seed funding for new creative ideas.',
+        'prog2.b2': 'Project development and production grants.',
+        'prog2.b3': 'Research and experimentation funding.',
+        'prog2.b4': 'Materials, equipment and technical resources.',
+        'prog2.b5': 'Collaboration and interdisciplinary project funding.',
+
+        'prog3.title': 'Exhibition & Presentation Grants',
+        'prog3.subtitle': 'Give creative work the space to be seen.',
+        'prog3.p1': 'We support exhibitions, showcases, screenings, performances and other platforms that bring creative work to new audiences. Our exhibition grants help artists, curators, collectives and cultural organizations cover the costs of presenting creative projects, whether in independent spaces, established institutions or alternative cultural settings.',
+        'prog3.listHeading': 'Eligible activities may include:',
+        'prog3.b1': 'Solo and group exhibitions.',
+        'prog3.b2': 'Curated showcases and cultural programs.',
+        'prog3.b3': 'Film screenings and multimedia presentations.',
+        'prog3.b4': 'Public installations and creative interventions.',
+        'prog3.b5': 'Publications, catalogs and exhibition documentation.',
+        'prog3.b6': 'International showcases and cultural exchange events.',
+
+        'prog4.shortTab': 'Global Creative Network',
+        'prog4.title': 'Global Creative Network',
+        'prog4.subtitle': 'Creativity grows when we connect.',
+        'prog4.p1': 'We\'re building an international network that brings together artists, designers, writers, researchers, educators, cultural practitioners and creative entrepreneurs. Through networking opportunities, collaborative programs, knowledge exchange and international forums, we encourage connections that lead to new ideas and partnerships.',
+        'prog4.boxTitle': 'Connected Practitioners',
+        'prog4.boxBody': 'Artists · Designers · Writers · Researchers · Educators · Cultural Practitioners · Creative Entrepreneurs',
+
+        'addInitiatives.badge': '05 · Additional Support',
+        'addInitiatives.title': 'Additional support initiatives',
+        'addInitiatives.i1Title': 'Creative Research Grants',
+        'addInitiatives.i1Body': 'Supporting the ideas that move creative knowledge forward.',
+        'addInitiatives.i2Title': 'Creative Travel Fund',
+        'addInitiatives.i2Body': 'Financial assistance for taking part in exhibitions, festivals, workshops, conferences, research visits and creative collaborations.',
+        'addInitiatives.i3Title': 'Creative residencies',
+        'addInitiatives.i3Body': 'Space to think. Time to create. Room to experiment.',
+        'addInitiatives.i4Title': 'Mentorship and professional development',
+        'addInitiatives.i4Body': 'Give creative talent room to grow.',
+        'addInitiatives.i5Title': 'Exhibitions, publications and showcases',
+        'addInitiatives.i5Body': 'Give creative work the space to be seen.',
+        'addInitiatives.i6Title': 'Creative commissions',
+        'addInitiatives.i6Body': 'Directly support creative works, from ideas to real-world projects.',
+
+        'cta.requestBrochure': 'Request brochure',
+        'cta.requestBrochureUpper': 'REQUEST BROCHURE',
+
+        'approach.eyebrow': 'Our approach',
+        'approach.h1': 'More than funding. A foundation for creative growth.',
+        'approach.subtitle': 'Financial assistance is just the beginning. We take a holistic approach to supporting creative talent, building an ecosystem of opportunities that helps creatives develop their skills, pursue ambitious ideas, share their work and build meaningful connections.',
+        'approach.lead': 'Our approach combines:',
+        'approach.p1': 'Financial support and access to education',
+        'approach.p2': 'Mentorship and professional development',
+        'approach.p3': 'Creative spaces and opportunities for experimentation.',
+        'approach.p4': 'International exposure and cultural exchange',
+        'approach.p5': 'Collaboration, networking and knowledge sharing',
+        'approach.p6': 'Platforms for showcasing and celebrating creative work.',
+
+        'where.eyebrow': 'Where we work',
+        'where.h1': 'Where we work',
+        'where.h2': 'Global perspectives. Local roots.',
+        'where.mapBadge': 'Interactive Network Map',
+        'where.p1': 'Fundación Vera works across borders to discover and support creative talent wherever it exists. Our international presence connects Europe, Africa and the Americas through initiatives and partnerships that encourage collaboration and cultural exchange.',
+        'where.p2': 'While creativity is a universal language, we believe that meaningful support starts with understanding the communities, cultures and contexts in which it develops.',
+        'where.r1Title': 'Europe',
+        'where.r1Body': 'Our European network is anchored in Spain and extends across the region. We work with creative communities, educational institutions and cultural partners to support talent and facilitate international opportunities.',
+        'where.r2Title': 'North & South America',
+        'where.r2Body': 'We connect with the vibrant creative communities throughout the Americas, supporting artistic exploration, across cultures and disciplines. Through partnerships and creative initiatives, we boost the visibility of local talent and facilitate connections with international networks.',
+        'where.r3Title': 'Africa',
+        'where.r3Body': 'Africa is home to extraordinary creative talent and diverse cultural traditions, artistic practices and emerging creative industries. We strengthen opportunities for African creatives through educational support, funding, research, cultural exchange and partnerships with local organizations.',
+
+        'involved.eyebrow': 'Get involved',
+        'involved.h1': 'Get involved',
+        'involved.h2': 'Creativity is a collective effort.',
+        'involved.p1': 'Supporting creative talent is about more than good ideas. It takes people, partnerships and a shared commitment to making opportunities possible.',
+        'involved.p2': 'Whether you\'re an individual, institution, company or cultural organization, there are many ways to become part of the Fundación Vera community.',
+        'involved.waysTitle': 'Ways to get involved:',
+        'involved.w1': 'Donate to support our work',
+        'involved.w2': 'Become a partner',
+        'involved.w3': 'Become a mentor',
+        'involved.w4': 'Host a creative opportunity',
+        'involved.w5': 'Join our network',
+        'involved.cta': 'Get involved',
+
+        'contact.eyebrow': 'Connect with us!',
+        'contact.h1': 'Connect with us!',
+        'contact.h2': 'Wherever creativity takes you, we\'re ready to connect.',
+        'contact.body': 'Are you a creative professional, institution or organization interested in working with us? Or, are you interested in applying for a grant, exploring a partnership or becoming part of our creative network? We\'d love to hear from you. Get in touch and tell us what you\'re working on or how you\'d like to collaborate.',
+        'contact.emailLabel': 'Email',
+        'contact.addressLabel': 'Find us on',
+        'contact.addressValue': 'Calle de Lira, 8 (28007) Madrid',
+
+        'form.nameLabel': 'Full name *',
+        'form.namePlaceholder': 'Full name',
+        'form.emailLabel': 'Email address *',
+        'form.emailPlaceholder': 'Email address',
+        'form.phoneLabel': 'Phone number (optional)',
+        'form.phonePlaceholder': 'Phone number',
+        'form.countrySearch': 'Search country or code...',
+        'form.topicLabel': 'Topic / Inquiry type',
+        'form.messageLabel': 'Message *',
+        'form.messagePlaceholder': 'Tell us a little about your idea, question, or project',
+        'form.submit': 'Send message',
+        'form.successTitle': 'Message received!',
+        'form.successBody': 'Thank you for reaching out to Fundación Vera. Our team will review your message and respond shortly.',
+        'form.sendAnother': 'Send another message',
+
+        'topics.general': 'General inquiry',
+        'topics.grant': 'The Creator\'s Grant',
+        'topics.fund': 'The Creator Fund',
+        'topics.exhibition': 'Exhibition & Presentation Grants',
+        'topics.residency': 'Creative residencies',
+        'topics.partnerships': 'Partnerships & Press',
+        'topics.brochure': 'Brochure request',
+
+        'footer.mission': 'An international charitable foundation dedicated to supporting creative talent, advancing artistic and intellectual exploration, and making opportunities accessible worldwide.',
+        'footer.navTitle': 'Navigation',
+        'footer.connectTitle': 'Connect & Support',
+        'footer.copyright': '© 2026 Fundación Vera. All rights reserved.',
+        'footer.tagline': 'Sparking creativity worldwide · English & Español',
+
+        'donate.eyebrow': 'Support Fundación Vera',
+        'donate.title': 'Spark the next creative breakthrough.',
+        'donate.subtitle': '100% of your contribution directly fuels scholarships, creative grants, and international residencies.',
+        'donate.once': 'One-time',
+        'donate.monthly': 'Monthly',
+        'donate.customLabel': 'Or enter custom amount (USD)',
+        'donate.confirmBtn': 'Complete contribution',
+        'donate.thanksTitle': 'Thank you for your generosity!',
+        'donate.thanksBody': 'Your support helps bring creative education, residencies, and exhibitions to emerging talents worldwide.',
+
+        'brochure.eyebrow': 'Program Information Dossier',
+        'brochure.title': 'Request Program Brochure',
+        'brochure.subtitle': 'Receive the full eligibility guidelines, timeline, and application checklist directly in your inbox.',
+        'brochure.programLabel': 'Selected Program',
+        'brochure.submitBtn': 'Send PDF Brochure',
+        'brochure.thanksTitle': 'Brochure on its way!',
+        'brochure.thanksBody': 'We have sent the complete program brochure to your email address.',
+        'modal.close': 'Close'
+      },
+
+      es: {
+        'nav.who': 'Quiénes somos',
+        'nav.what': 'Qué hacemos',
+        'nav.approach': 'Nuestro enfoque',
+        'nav.where': 'Dónde trabajamos',
+        'nav.involved': 'Participa',
+        'nav.contact': 'Contacta con nostras',
+        'nav.donate': 'DONAR',
+
+        'hero.badge': 'Fundación Benéfica Internacional',
+        'hero.h1': 'Impulsando la creatividad en todo el mundo.',
+        'hero.h2': 'Invertimos en talento e ideas creativas, acercando oportunidades a quienes contribuyen a transformar el mundo a través de la imaginación, la innovación y la expresión.',
+        'hero.ctaPrimary': 'Descubre nuestra labor',
+        'hero.ctaDonate': 'DONAR',
+        'hero.cardTag': 'Becas · Subvenciones · Residencias',
+
+        'intro.eyebrow': 'Nuestro Propósito',
+        'intro.h1': 'La creatividad tiene el poder de transformar el mundo',
+        'intro.p1': 'En Fundación Vera creemos que la creatividad es uno de nuestros mayores recursos. Nos permite cuestionar lo establecido, conectar personas e imaginar nuevas posibilidades. Somos una fundación benéfica internacional dedicada a apoyar el talento creativo, fomentar la exploración artística e intelectual y facilitar el acceso a oportunidades para personas con visión y determinación para generar un cambio.',
+        'intro.p2': 'Desde becas y ayudas a la investigación hasta exposiciones, residencias creativas e iniciativas colaborativas, ayudamos a transformar el potencial en posibilidades reales.',
+        'intro.refBadge': 'Ecosistema Creativo',
+        'intro.refText': 'Becas · Investigación · Exposiciones · Residencias creativas',
+        'intro.cta': 'Conócenos',
+
+        'impact.eyebrow': 'Nuestro impacto',
+        'impact.h1': 'La creatividad en movimiento',
+        'impact.body': 'Nuestro trabajo gira en torno a las personas y las ideas. Cada beca concedida y cada proyecto respaldado contribuye a un panorama creativo más diverso y dinámico.',
+        'impact.stat1': 'talentos creativos apoyados',
+        'impact.stat2': 'becas y ayudas concedidas',
+        'impact.stat3': 'países alcanzados',
+        'impact.stat4': 'disciplinas creativas representadas',
+
+        'who.eyebrow': 'Quiénes somos',
+        'who.h1': 'Quiénes somos',
+        'who.subtitle': 'Un mundo de ideas. Un mundo de posibilidades.',
+        'who.p1': 'Como fundación benéfica independiente, la Fundación Vera trabaja a escala internacional para apoyar el talento creativo y ampliar el acceso a oportunidades en las artes, la escritura, la cultura, el diseño, la investigación y otras disciplinas creativas.',
+        'who.p2': 'Creemos que el talento está en todas partes, pero las oportunidades no.',
+        'who.p3': 'Nuestra misión es contribuir a cerrar esa brecha, ofreciendo recursos, apoyo y conexiones significativas a personas cuya creatividad merece la oportunidad de desarrollarse. A través de la educación, la financiación, la colaboración y el intercambio cultural, apoyamos a personas e iniciativas que enriquecen sus comunidades y contribuyen a construir un mundo más imaginativo.',
+        'who.refNote': 'Filantropía internacional independiente en artes, escritura, cultura, diseño e investigación.',
+        'who.missionTitle': 'Misión',
+        'who.missionBody': 'Impulsar el talento creativo en todo el mundo facilitando el acceso a formación, financiación, recursos y oportunidades que permitan a las personas desarrollar su potencial, materializar sus ideas y contribuir de manera significativa a la sociedad.',
+        'who.visionTitle': 'Visión',
+        'who.visionBody': 'Un mundo en el que la creatividad no conozca fronteras, el talento no esté limitado por las circunstancias y todas las personas tengan la oportunidad de aportar sus ideas, perspectivas e imaginación.',
+        'who.valuesTitle': 'Valores',
+
+        'values.v1Title': 'Creatividad sin fronteras',
+        'values.v1Body': 'Celebramos la diversidad de perspectivas, disciplinas y culturas.',
+        'values.v2Title': 'Igualdad de oportunidades',
+        'values.v2Body': 'Nos esforzamos por democratizar el acceso a la educación creativa, a los recursos y a las oportunidades.',
+        'values.v3Title': 'Curiosidad y exploración',
+        'values.v3Body': 'Fomentamos la experimentación, el pensamiento independiente y el valor de explorar nuevas posibilidades.',
+        'values.v4Title': 'Colaboración y conexión',
+        'values.v4Body': 'Creemos que la creatividad florece cuando las personas comparten conocimientos, intercambian ideas y colaboran entre disciplinas y culturas.',
+        'values.v5Title': 'Integridad y responsabilidad',
+        'values.v5Body': 'Nos comprometemos con la transparencia, la gestión responsable de los recursos y la generación de un impacto significativo y medible.',
+        'values.v6Title': 'Impacto duradero',
+        'values.v6Body': 'Apoyamos trayectorias e iniciativas creativas con potencial para enriquecer a las personas, las comunidades y la sociedad a largo plazo.',
+
+        'what.eyebrow': 'Qué hacemos',
+        'what.h1': 'Transformar el potencial creativo en oportunidades.',
+        'what.body': 'Apoyamos la creatividad en cada etapa del camino: desde la chispa inicial de una idea hasta el desarrollo de proyectos ambiciosos y la consolidación de prácticas creativas. Mediante becas, subvenciones, mentorías y plataformas internacionales, ayudamos a creadores con talento a acceder a los recursos, las redes y las oportunidades que necesitan para seguir avanzando.',
+        'what.filterAll': 'Todos los programas (4)',
+
+        'prog1.title': 'The Creator\'s Grant',
+        'prog1.subtitle': 'Dos años para aprender, explorar y crear.',
+        'prog1.p1': 'The Creator\'s Grant es el programa de becas insignia de Fundación Vera, creado para apoyar a personas con talento que desean cursar estudios de posgrado en disciplinas creativas o desarrollar proyectos de investigación independientes.',
+        'prog1.p2': 'Durante un periodo de dos años, las personas seleccionadas reciben apoyo económico para realizar un máster en un ámbito creativo o llevar a cabo un proyecto de investigación que contribuya al conocimiento, la práctica o la innovación creativa. Más allá de la financiación, el programa busca conectar a sus beneficiarios con mentores, comunidades creativas y oportunidades para compartir su trabajo a escala internacional.',
+        'prog1.listHeading': 'Ámbitos de apoyo:',
+        'prog1.b1': 'Matrícula y gastos educativos asociados.',
+        'prog1.b2': 'Investigación y desarrollo de proyectos.',
+        'prog1.b3': 'Materiales, herramientas y equipamiento creativo.',
+        'prog1.b4': 'Viajes y participación en eventos académicos o culturales relevantes.',
+        'prog1.b5': 'Mentoría y desarrollo profesional.',
+        'prog1.b6': 'Oportunidades para presentar y publicar trabajos.',
+
+        'prog2.title': 'The Creator Fund',
+        'prog2.subtitle': 'Las grandes ideas merecen una oportunidad para hacerse realidad.',
+        'prog2.p1': 'The Creator Fund ofrece apoyo económico a personas, colectivos e iniciativas creativas independientes que buscan desarrollar ideas originales, experimentar con nuevos enfoques, adquirir recursos creativos, y hacer realidad proyectos con significado. Desde conceptos en sus primeras etapas hasta proyectos en desarrollo, el fondo ayuda a reducir la distancia entre la inspiración y su materialización.',
+        'prog2.p2': 'Los proyectos pueden abarcar las artes visuales, el diseño, la arquitectura, la fotografía, el cine, la literatura, la música, las artes escénicas, los medios digitales, la investigación interdisciplinar y las nuevas prácticas creativas.',
+        'prog2.listHeading': 'El apoyo puede incluir:',
+        'prog2.b1': 'Financiación inicial para nuevas ideas creativas.',
+        'prog2.b2': 'Ayudas para el desarrollo y la producción de proyectos.',
+        'prog2.b3': 'Financiación para investigación y experimentación.',
+        'prog2.b4': 'Materiales, equipamiento y recursos técnicos.',
+        'prog2.b5': 'Apoyo a proyectos colaborativos e interdisciplinares.',
+
+        'prog3.title': 'Exhibition & Presentation Grants',
+        'prog3.subtitle': 'Creamos espacios para que el trabajo creativo llegue a nuevos públicos.',
+        'prog3.p1': 'Apoyamos exposiciones, muestras, proyecciones, representaciones y otras plataformas que acercan el trabajo creativo a nuevas audiencias. Nuestras ayudas a exposiciones permiten a artistas, comisarios, colectivos y organizaciones culturales cubrir los costes de presentación de proyectos creativos, tanto en espacios independientes como en instituciones consolidadas o entornos culturales alternativos.',
+        'prog3.listHeading': 'Las actividades subvencionables pueden incluir:',
+        'prog3.b1': 'Exposiciones individuales y colectivas.',
+        'prog3.b2': 'Muestras comisariadas y programas culturales.',
+        'prog3.b3': 'Proyecciones cinematográficas y presentaciones multimedia.',
+        'prog3.b4': 'Instalaciones públicas e intervenciones creativas.',
+        'prog3.b5': 'Publicaciones, catálogos y documentación de exposiciones.',
+        'prog3.b6': 'Muestras internacionales y encuentros de intercambio cultural.',
+
+        'prog4.shortTab': 'Red Creativa Global',
+        'prog4.title': 'Red Creativa Global',
+        'prog4.subtitle': 'La creatividad crece cuando conectamos.',
+        'prog4.p1': 'Estamos construyendo una red internacional que reúne a artistas, diseñadores, investigadores, docentes, profesionales de la cultura y emprendedores creativos. A través de oportunidades de networking, programas colaborativos, intercambio de conocimientos y encuentros internacionales, fomentamos conexiones que dan lugar a nuevas ideas y alianzas.',
+        'prog4.boxTitle': 'Comunidad Conectada',
+        'prog4.boxBody': 'Artistas · Diseñadores · Investigadores · Docentes · Profesionales de la cultura · Emprendedores creativos',
+
+        'addInitiatives.badge': '05 · Apoyo adicional',
+        'addInitiatives.title': 'Iniciativas de apoyo adicionales',
+        'addInitiatives.i1Title': 'Subvenciones para la investigación creativa',
+        'addInitiatives.i1Body': 'Apoyo a las ideas que impulsan el conocimiento creativo.',
+        'addInitiatives.i2Title': 'Fondo para viajes creativos',
+        'addInitiatives.i2Body': 'Ayuda económica para participar en exposiciones, festivales, talleres, conferencias, visitas de investigación y colaboraciones creativas.',
+        'addInitiatives.i3Title': 'Residencias creativas',
+        'addInitiatives.i3Body': 'Espacio para pensar. Tiempo para crear. Lugar para experimentar.',
+        'addInitiatives.i4Title': 'Mentoría y desarrollo profesional',
+        'addInitiatives.i4Body': 'Espacio para que el talento creativo pueda crecer.',
+        'addInitiatives.i5Title': 'Exposiciones, publicaciones y muestras',
+        'addInitiatives.i5Body': 'Espacio para que el trabajo creativo pueda darse a conocer.',
+        'addInitiatives.i6Title': 'Encargos creativos',
+        'addInitiatives.i6Body': 'Apoyo directo a proyectos creativos, desde la fase de idea hasta su materialización.',
+
+        'cta.requestBrochure': 'Solicita folleto',
+        'cta.requestBrochureUpper': 'SOLICITA FOLLETO',
+
+        'approach.eyebrow': 'Nuestro enfoque',
+        'approach.h1': 'Más que financiación. Una base para el crecimiento creativo.',
+        'approach.subtitle': 'La ayuda económica es solo el punto de partida. Adoptamos un enfoque integral para apoyar el talento creativo, construyendo un ecosistema de oportunidades que ayuda a los creadores a desarrollar sus habilidades, llevar a cabo ideas ambiciosas, compartir su trabajo y establecer conexiones significativas.',
+        'approach.lead': 'Nuestro enfoque combina:',
+        'approach.p1': 'Apoyo financiero y acceso a la formación',
+        'approach.p2': 'Mentoría y desarrollo profesional',
+        'approach.p3': 'Espacios creativos y oportunidades para la experimentación',
+        'approach.p4': 'Proyección internacional e intercambio cultural',
+        'approach.p5': 'Colaboración, creación de redes y puesta en común de conocimientos',
+        'approach.p6': 'Plataformas para exhibir y celebrar el trabajo creativo.',
+
+        'where.eyebrow': 'Dónde trabajamos',
+        'where.h1': 'Dónde trabajamos',
+        'where.h2': 'Despertando la creatividad en todo el mundo.',
+        'where.mapBadge': 'Mapa de Red Global',
+        'where.p1': 'La Fundación Vera trabaja más allá de las fronteras para descubrir y apoyar el talento creativo, dondequiera que este se encuentre. Nuestra presencia internacional conecta Europa, África y las Américas a través de iniciativas y alianzas que fomentan la colaboración y el intercambio cultural.',
+        'where.p2': 'Si bien la creatividad es un lenguaje universal, consideramos que un apoyo significativo comienza por comprender las comunidades, las culturas y los contextos en los que esta se desarrolla.',
+        'where.r1Title': 'Europa',
+        'where.r1Body': 'Nuestra red europea tiene su base en España y se extiende por toda la región. Trabajamos con comunidades creativas, instituciones educativas y socios culturales para apoyar el talento y facilitar oportunidades internacionales.',
+        'where.r2Title': 'América del Norte y del Sur',
+        'where.r2Body': 'Conectamos con las dinámicas comunidades creativas de todo el continente americano, apoyando la exploración artística a través de diversas culturas y disciplinas. Mediante alianzas e iniciativas creativas, impulsamos la visibilidad del talento local y facilitamos conexiones con redes internacionales.',
+        'where.r3Title': 'África',
+        'where.r3Body': 'África alberga un talento creativo extraordinario, así como diversas tradiciones culturales, prácticas artísticas e industrias creativas emergentes. Fortalecemos las oportunidades para los creadores africanos mediante apoyo educativo, financiación, investigación, intercambio cultural y colaboraciones con organizaciones locales.',
+
+        'involved.eyebrow': 'Participa',
+        'involved.h1': 'Participa',
+        'involved.h2': 'La creatividad es un esfuerzo colectivo.',
+        'involved.p1': 'Apoyar el talento creativo implica mucho más que tener buenas ideas. Requiere personas, alianzas y un compromiso compartido para hacer posibles nuevas oportunidades.',
+        'involved.p2': 'Ya seas una persona, una institución, una empresa o una organización cultural, existen muchas formas de formar parte de la comunidad de la Fundación Vera.',
+        'involved.waysTitle': 'Formas de participar:',
+        'involved.w1': 'Dona para apoyar nuestra labor',
+        'involved.w2': 'Conviértete en aliado',
+        'involved.w3': 'Conviértete en mentor',
+        'involved.w4': 'Ofrece una oportunidad creativa',
+        'involved.w5': 'Únete a nuestra red',
+        'involved.cta': 'Participa',
+
+        'contact.eyebrow': 'Contacta con nostras',
+        'contact.h1': 'Contacta con nostras',
+        'contact.h2': 'Adondequiera que te lleve la creatividad, estamos listos para conectar.',
+        'contact.body': '¿Eres un profesional, una institución o una organización del ámbito creativo y te interesa trabajar con nosotros? ¿O tal vez te interesa solicitar una subvención, explorar una alianza o formar parte de nuestra red creativa? Nos encantaría saber de ti. Ponte en contacto con nosotros y cuéntanos en qué estás trabajando o cómo te gustaría colaborar.',
+        'contact.emailLabel': 'Correo electrónico',
+        'contact.addressLabel': 'Encuéntranos en',
+        'contact.addressValue': 'Calle de Lira, 8 (28007) Madrid',
+
+        'form.nameLabel': 'Nombre completo *',
+        'form.namePlaceholder': 'Nombre completo',
+        'form.emailLabel': 'Dirección de correo electrónico *',
+        'form.emailPlaceholder': 'Dirección de correo electrónico',
+        'form.phoneLabel': 'Número de teléfono (opcional)',
+        'form.phonePlaceholder': 'Número de teléfono',
+        'form.countrySearch': 'Buscar país o prefijo...',
+        'form.topicLabel': 'Asunto / Tipo de consulta',
+        'form.messageLabel': 'Mensaje *',
+        'form.messagePlaceholder': 'Cuéntanos brevemente tu idea, consulta o proyecto',
+        'form.submit': 'Enviar mensaje',
+        'form.successTitle': '¡Mensaje recibido!',
+        'form.successBody': 'Gracias por contactar con Fundación Vera. Nuestro equipo revisará tu consulta y te responderá muy pronto.',
+        'form.sendAnother': 'Enviar otro mensaje',
+
+        'topics.general': 'Consulta general',
+        'topics.grant': 'The Creator\'s Grant',
+        'topics.fund': 'The Creator Fund',
+        'topics.exhibition': 'Ayudas a exposiciones y muestras',
+        'topics.residency': 'Residencias creativas',
+        'topics.partnerships': 'Alianzas y prensa',
+        'topics.brochure': 'Solicitud de folleto',
+
+        'footer.mission': 'Fundación benéfica internacional dedicada a apoyar el talento creativo, fomentar la exploración artística e intelectual y acercar oportunidades a todo el mundo.',
+        'footer.navTitle': 'Navegación',
+        'footer.connectTitle': 'Conecta y Apoya',
+        'footer.copyright': '© 2026 Fundación Vera. Todos los derechos reservados.',
+        'footer.tagline': 'Impulsando la creatividad en todo el mundo · English & Español',
+
+        'donate.eyebrow': 'Apoya a Fundación Vera',
+        'donate.title': 'Impulsa el próximo gran proyecto creativo.',
+        'donate.subtitle': 'El 100 % de tu aportación financia directamente becas, subvenciones y residencias internacionales.',
+        'donate.once': 'Única',
+        'donate.monthly': 'Mensual',
+        'donate.customLabel': 'O introduce otra cantidad (USD)',
+        'donate.confirmBtn': 'Completar aportación',
+        'donate.thanksTitle': '¡Muchas gracias por tu generosidad!',
+        'donate.thanksBody': 'Tu apoyo ayuda a acercar educación creativa, residencias y exposiciones a talentos emergentes en todo el mundo.',
+
+        'brochure.eyebrow': 'Dosier Informativo del Programa',
+        'brochure.title': 'Solicitar Folleto del Programa',
+        'brochure.subtitle': 'Recibe las bases completas, el calendario y los requisitos de solicitud directamente en tu correo.',
+        'brochure.programLabel': 'Programa seleccionado',
+        'brochure.submitBtn': 'Enviar Folleto PDF',
+        'brochure.thanksTitle': '¡Folleto en camino!',
+        'brochure.thanksBody': 'Hemos enviado el dosier completo del programa a tu dirección de correo electrónico.',
+        'modal.close': 'Cerrar'
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update toggle pill buttons
+      const btnEn = document.getElementById('btn-lang-en');
+      const btnEs = document.getElementById('btn-lang-es');
+      if (lang === 'en') {
+        btnEn.className = 'px-2.5 py-1 rounded-full font-heading text-xs font-bold tracking-wider transition-all bg-vera-teal text-white shadow-sm';
+        btnEs.className = 'px-2.5 py-1 rounded-full font-heading text-xs font-bold tracking-wider transition-all text-vera-teal hover:text-vera-cyanHover';
+      } else {
+        btnEs.className = 'px-2.5 py-1 rounded-full font-heading text-xs font-bold tracking-wider transition-all bg-vera-teal text-white shadow-sm';
+        btnEn.className = 'px-2.5 py-1 rounded-full font-heading text-xs font-bold tracking-wider transition-all text-vera-teal hover:text-vera-cyanHover';
+      }
+
+      // Translate all text nodes
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      // Translate placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[lang] && translations[lang][key]) {
+          el.setAttribute('placeholder', translations[lang][key]);
+        }
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. SEARCHABLE GLOBAL COUNTRY CODE & FLAG SELECTOR
+    // -----------------------------------------------------------------------
+    const countries = [
+      { name: 'Spain', dial: '+34', flag: '🇪🇸' },
+      { name: 'United States', dial: '+1', flag: '🇺🇸' },
+      { name: 'United Kingdom', dial: '+44', flag: '🇬🇧' },
+      { name: 'Mexico', dial: '+52', flag: '🇲🇽' },
+      { name: 'Argentina', dial: '+54', flag: '🇦🇷' },
+      { name: 'Colombia', dial: '+57', flag: '🇨🇴' },
+      { name: 'Chile', dial: '+56', flag: '🇨🇱' },
+      { name: 'Peru', dial: '+51', flag: '🇵🇪' },
+      { name: 'Brazil', dial: '+55', flag: '🇧🇷' },
+      { name: 'France', dial: '+33', flag: '🇫🇷' },
+      { name: 'Germany', dial: '+49', flag: '🇩🇪' },
+      { name: 'Italy', dial: '+39', flag: '🇮🇹' },
+      { name: 'Portugal', dial: '+351', flag: '🇵🇹' },
+      { name: 'Netherlands', dial: '+31', flag: '🇳🇱' },
+      { name: 'Switzerland', dial: '+41', flag: '🇨🇭' },
+      { name: 'Canada', dial: '+1', flag: '🇨🇦' },
+      { name: 'Kenya', dial: '+254', flag: '🇰🇪' },
+      { name: 'Nigeria', dial: '+234', flag: '🇳🇬' },
+      { name: 'South Africa', dial: '+27', flag: '🇿🇦' },
+      { name: 'Ghana', dial: '+233', flag: '🇬🇭' },
+      { name: 'Morocco', dial: '+212', flag: '🇲🇦' },
+      { name: 'Egypt', dial: '+20', flag: '🇪🇬' },
+      { name: 'Senegal', dial: '+221', flag: '🇸🇳' },
+      { name: 'Ethiopia', dial: '+251', flag: '🇪🇹' },
+      { name: 'Tanzania', dial: '+255', flag: '🇹🇿' },
+      { name: 'Uganda', dial: '+256', flag: '🇺🇬' },
+      { name: 'Rwanda', dial: '+250', flag: '🇷🇼' },
+      { name: 'Afghanistan', dial: '+93', flag: '🇦🇫' },
+      { name: 'Albania', dial: '+355', flag: '🇦🇱' },
+      { name: 'Algeria', dial: '+213', flag: '🇩🇿' },
+      { name: 'Andorra', dial: '+376', flag: '🇦🇩' },
+      { name: 'Angola', dial: '+244', flag: '🇦🇴' },
+      { name: 'Antigua and Barbuda', dial: '+1-268', flag: '🇦🇬' },
+      { name: 'Armenia', dial: '+374', flag: '🇦🇲' },
+      { name: 'Australia', dial: '+61', flag: '🇦🇺' },
+      { name: 'Austria', dial: '+43', flag: '🇦🇹' },
+      { name: 'Azerbaijan', dial: '+994', flag: '🇦🇿' },
+      { name: 'Bahamas', dial: '+1-242', flag: '🇧🇸' },
+      { name: 'Bahrain', dial: '+973', flag: '🇧🇭' },
+      { name: 'Bangladesh', dial: '+880', flag: '🇧🇩' },
+      { name: 'Barbados', dial: '+1-246', flag: '🇧🇧' },
+      { name: 'Belarus', dial: '+375', flag: '🇧🇾' },
+      { name: 'Belgium', dial: '+32', flag: '🇧🇪' },
+      { name: 'Belize', dial: '+501', flag: '🇧🇿' },
+      { name: 'Benin', dial: '+229', flag: '🇧🇯' },
+      { name: 'Bhutan', dial: '+975', flag: '🇧🇹' },
+      { name: 'Bolivia', dial: '+591', flag: '🇧🇴' },
+      { name: 'Bosnia and Herzegovina', dial: '+387', flag: '🇧🇦' },
+      { name: 'Botswana', dial: '+267', flag: '🇧🇼' },
+      { name: 'Brunei', dial: '+673', flag: '🇧🇳' },
+      { name: 'Bulgaria', dial: '+359', flag: '🇧🇬' },
+      { name: 'Burkina Faso', dial: '+226', flag: '🇧🇫' },
+      { name: 'Burundi', dial: '+257', flag: '🇧🇮' },
+      { name: 'Cabo Verde', dial: '+238', flag: '🇨🇻' },
+      { name: 'Cambodia', dial: '+855', flag: '🇰🇭' },
+      { name: 'Cameroon', dial: '+237', flag: '🇨🇲' },
+      { name: 'Central African Republic', dial: '+236', flag: '🇨🇫' },
+      { name: 'Chad', dial: '+235', flag: '🇹🇩' },
+      { name: 'China', dial: '+86', flag: '🇨🇳' },
+      { name: 'Comoros', dial: '+269', flag: '🇰🇲' },
+      { name: 'Congo (DRC)', dial: '+243', flag: '🇨🇩' },
+      { name: 'Congo (Republic)', dial: '+242', flag: '🇨🇬' },
+      { name: 'Costa Rica', dial: '+506', flag: '🇨🇷' },
+      { name: 'Côte d\'Ivoire', dial: '+225', flag: '🇨🇮' },
+      { name: 'Croatia', dial: '+385', flag: '🇭🇷' },
+      { name: 'Cuba', dial: '+53', flag: '🇨🇺' },
+      { name: 'Cyprus', dial: '+357', flag: '🇨🇾' },
+      { name: 'Czechia', dial: '+420', flag: '🇨🇿' },
+      { name: 'Denmark', dial: '+45', flag: '🇩🇰' },
+      { name: 'Djibouti', dial: '+253', flag: '🇩🇯' },
+      { name: 'Dominica', dial: '+1-767', flag: '🇩🇲' },
+      { name: 'Dominican Republic', dial: '+1-809', flag: '🇩🇴' },
+      { name: 'Ecuador', dial: '+593', flag: '🇪🇨' },
+      { name: 'El Salvador', dial: '+503', flag: '🇸🇻' },
+      { name: 'Equatorial Guinea', dial: '+240', flag: '🇬🇶' },
+      { name: 'Eritrea', dial: '+291', flag: '🇪🇷' },
+      { name: 'Estonia', dial: '+372', flag: '🇪🇪' },
+      { name: 'Eswatini', dial: '+268', flag: '🇸🇿' },
+      { name: 'Fiji', dial: '+679', flag: '🇫🇯' },
+      { name: 'Finland', dial: '+358', flag: '🇫🇮' },
+      { name: 'Gabon', dial: '+241', flag: '🇬🇦' },
+      { name: 'Gambia', dial: '+220', flag: '🇬🇲' },
+      { name: 'Georgia', dial: '+995', flag: '🇬🇪' },
+      { name: 'Greece', dial: '+30', flag: '🇬🇷' },
+      { name: 'Grenada', dial: '+1-473', flag: '🇬🇩' },
+      { name: 'Guatemala', dial: '+502', flag: '🇬🇹' },
+      { name: 'Guinea', dial: '+224', flag: '🇬🇳' },
+      { name: 'Guinea-Bissau', dial: '+245', flag: '🇬🇼' },
+      { name: 'Guyana', dial: '+592', flag: '🇬🇾' },
+      { name: 'Haiti', dial: '+509', flag: '🇭🇹' },
+      { name: 'Honduras', dial: '+504', flag: '🇭🇳' },
+      { name: 'Hungary', dial: '+36', flag: '🇭🇺' },
+      { name: 'Iceland', dial: '+354', flag: '🇮🇸' },
+      { name: 'India', dial: '+91', flag: '🇮🇳' },
+      { name: 'Indonesia', dial: '+62', flag: '🇮🇩' },
+      { name: 'Iran', dial: '+98', flag: '🇮🇷' },
+      { name: 'Iraq', dial: '+964', flag: '🇮🇶' },
+      { name: 'Ireland', dial: '+353', flag: '🇮🇪' },
+      { name: 'Israel', dial: '+972', flag: '🇮🇱' },
+      { name: 'Jamaica', dial: '+1-876', flag: '🇯🇲' },
+      { name: 'Japan', dial: '+81', flag: '🇯🇵' },
+      { name: 'Jordan', dial: '+962', flag: '🇯🇴' },
+      { name: 'Kazakhstan', dial: '+7', flag: '🇰🇿' },
+      { name: 'Kiribati', dial: '+686', flag: '🇰🇮' },
+      { name: 'Kuwait', dial: '+965', flag: '🇰🇼' },
+      { name: 'Kyrgyzstan', dial: '+996', flag: '🇰🇬' },
+      { name: 'Laos', dial: '+856', flag: '🇱🇦' },
+      { name: 'Latvia', dial: '+371', flag: '🇱🇻' },
+      { name: 'Lebanon', dial: '+961', flag: '🇱🇧' },
+      { name: 'Lesotho', dial: '+266', flag: '🇱🇸' },
+      { name: 'Liberia', dial: '+231', flag: '🇱🇷' },
+      { name: 'Libya', dial: '+218', flag: '🇱🇾' },
+      { name: 'Liechtenstein', dial: '+423', flag: '🇱🇮' },
+      { name: 'Lithuania', dial: '+370', flag: '🇱🇹' },
+      { name: 'Luxembourg', dial: '+352', flag: '🇱🇺' },
+      { name: 'Madagascar', dial: '+261', flag: '🇲🇬' },
+      { name: 'Malawi', dial: '+265', flag: '🇲🇼' },
+      { name: 'Malaysia', dial: '+60', flag: '🇲🇾' },
+      { name: 'Maldives', dial: '+960', flag: '🇲🇻' },
+      { name: 'Mali', dial: '+223', flag: '🇲🇱' },
+      { name: 'Malta', dial: '+356', flag: '🇲🇹' },
+      { name: 'Marshall Islands', dial: '+692', flag: '🇲🇭' },
+      { name: 'Mauritania', dial: '+222', flag: '🇲🇷' },
+      { name: 'Mauritius', dial: '+230', flag: '🇲🇺' },
+      { name: 'Micronesia', dial: '+691', flag: '🇫🇲' },
+      { name: 'Moldova', dial: '+373', flag: '🇲🇩' },
+      { name: 'Monaco', dial: '+377', flag: '🇲🇨' },
+      { name: 'Mongolia', dial: '+976', flag: '🇲🇳' },
+      { name: 'Montenegro', dial: '+382', flag: '🇲🇪' },
+      { name: 'Mozambique', dial: '+258', flag: '🇲🇿' },
+      { name: 'Myanmar', dial: '+95', flag: '🇲🇲' },
+      { name: 'Namibia', dial: '+264', flag: '🇳🇦' },
+      { name: 'Nauru', dial: '+674', flag: '🇳🇷' },
+      { name: 'Nepal', dial: '+977', flag: '🇳🇵' },
+      { name: 'New Zealand', dial: '+64', flag: '🇳🇿' },
+      { name: 'Nicaragua', dial: '+505', flag: '🇳🇮' },
+      { name: 'Niger', dial: '+227', flag: '🇳🇪' },
+      { name: 'North Macedonia', dial: '+389', flag: '🇲🇰' },
+      { name: 'Norway', dial: '+47', flag: '🇳🇴' },
+      { name: 'Oman', dial: '+968', flag: '🇴🇲' },
+      { name: 'Pakistan', dial: '+92', flag: '🇵🇰' },
+      { name: 'Palau', dial: '+680', flag: '🇵🇼' },
+      { name: 'Panama', dial: '+507', flag: '🇵🇦' },
+      { name: 'Papua New Guinea', dial: '+675', flag: '🇵🇬' },
+      { name: 'Paraguay', dial: '+595', flag: '🇵🇾' },
+      { name: 'Philippines', dial: '+63', flag: '🇵🇭' },
+      { name: 'Poland', dial: '+48', flag: '🇵🇱' },
+      { name: 'Qatar', dial: '+974', flag: '🇶🇦' },
+      { name: 'Romania', dial: '+40', flag: '🇷🇴' },
+      { name: 'Russia', dial: '+7', flag: '🇷🇺' },
+      { name: 'Saint Kitts and Nevis', dial: '+1-869', flag: '🇰🇳' },
+      { name: 'Saint Lucia', dial: '+1-758', flag: '🇱🇨' },
+      { name: 'Saint Vincent and the Grenadines', dial: '+1-784', flag: '🇻🇨' },
+      { name: 'Samoa', dial: '+685', flag: '🇼🇸' },
+      { name: 'San Marino', dial: '+378', flag: '🇸🇲' },
+      { name: 'São Tomé and Príncipe', dial: '+239', flag: '🇸🇹' },
+      { name: 'Saudi Arabia', dial: '+966', flag: '🇸🇦' },
+      { name: 'Serbia', dial: '+381', flag: '🇷🇸' },
+      { name: 'Seychelles', dial: '+248', flag: '🇸🇨' },
+      { name: 'Sierra Leone', dial: '+232', flag: '🇸🇱' },
+      { name: 'Singapore', dial: '+65', flag: '🇸🇬' },
+      { name: 'Slovakia', dial: '+421', flag: '🇸🇰' },
+      { name: 'Slovenia', dial: '+386', flag: '🇸🇮' },
+      { name: 'Solomon Islands', dial: '+677', flag: '🇸🇧' },
+      { name: 'Somalia', dial: '+252', flag: '🇸🇴' },
+      { name: 'South Korea', dial: '+82', flag: '🇰🇷' },
+      { name: 'South Sudan', dial: '+211', flag: '🇸🇸' },
+      { name: 'Sri Lanka', dial: '+94', flag: '🇱🇰' },
+      { name: 'Sudan', dial: '+249', flag: '🇸🇩' },
+      { name: 'Suriname', dial: '+597', flag: '🇸🇷' },
+      { name: 'Sweden', dial: '+46', flag: '🇸🇪' },
+      { name: 'Syria', dial: '+963', flag: '🇸🇾' },
+      { name: 'Taiwan', dial: '+886', flag: '🇹🇼' },
+      { name: 'Tajikistan', dial: '+992', flag: '🇹🇯' },
+      { name: 'Thailand', dial: '+66', flag: '🇹🇭' },
+      { name: 'Timor-Leste', dial: '+670', flag: '🇹🇱' },
+      { name: 'Togo', dial: '+228', flag: '🇹🇬' },
+      { name: 'Tonga', dial: '+676', flag: '🇹🇴' },
+      { name: 'Trinidad and Tobago', dial: '+1-868', flag: '🇹🇹' },
+      { name: 'Tunisia', dial: '+216', flag: '🇹🇳' },
+      { name: 'Turkey', dial: '+90', flag: '🇹🇷' },
+      { name: 'Turkmenistan', dial: '+993', flag: '🇹🇲' },
+      { name: 'Tuvalu', dial: '+688', flag: '🇹🇻' },
+      { name: 'Ukraine', dial: '+380', flag: '🇺🇦' },
+      { name: 'United Arab Emirates', dial: '+971', flag: '🇦🇪' },
+      { name: 'Uruguay', dial: '+598', flag: '🇺🇾' },
+      { name: 'Uzbekistan', dial: '+998', flag: '🇺🇿' },
+      { name: 'Vanuatu', dial: '+678', flag: '🇻🇺' },
+      { name: 'Vatican City', dial: '+379', flag: '🇻🇦' },
+      { name: 'Venezuela', dial: '+58', flag: '🇻🇪' },
+      { name: 'Vietnam', dial: '+84', flag: '🇻🇳' },
+      { name: 'Yemen', dial: '+967', flag: '🇾🇪' },
+      { name: 'Zambia', dial: '+260', flag: '🇿🇲' },
+      { name: 'Zimbabwe', dial: '+263', flag: '🇿🇼' }
+    ];
+
+    let selectedCountry = countries[0];
+
+    function renderCountryList(filterText = '') {
+      const listEl = document.getElementById('country-list');
+      if (!listEl) return;
+
+      const query = filterText.trim().toLowerCase();
+      const matches = countries.filter(c =>
+        c.name.toLowerCase().includes(query) ||
+        c.dial.toLowerCase().includes(query)
+      );
+
+      if (matches.length === 0) {
+        const emptyLabel = currentLang === 'en' ? 'No matching country found' : 'No se encontraron países';
+        listEl.innerHTML = `<li class="px-4 py-3 text-sm font-heading text-vera-tealMuted">${emptyLabel}</li>`;
+        return;
+      }
+
+      listEl.innerHTML = matches.map(c => `
+        <li>
+          <button type="button" onclick="selectCountry('${c.name.replace(/'/g, "\\'")}', '${c.dial}', '${c.flag}')" class="w-full px-4 py-2.5 text-left flex items-center justify-between gap-3 hover:bg-vera-light transition-colors">
+            <span class="flex items-center gap-2.5 text-sm font-heading font-semibold text-vera-teal">
+              <span class="text-base leading-none">${c.flag}</span>
+              <span>${c.name}</span>
+            </span>
+            <span class="text-xs font-heading font-bold text-vera-cyanHover">${c.dial}</span>
+          </button>
+        </li>
+      `).join('');
+    }
+
+    function selectCountry(name, dial, flag) {
+      selectedCountry = { name, dial, flag };
+      const flagEl = document.getElementById('selected-flag');
+      const dialEl = document.getElementById('selected-dial');
+      if (flagEl) flagEl.textContent = flag;
+      if (dialEl) dialEl.textContent = dial;
+      closeCountryDropdown();
+    }
+
+    function toggleCountryDropdown() {
+      const menu = document.getElementById('country-dropdown-menu');
+      const btn = document.getElementById('country-dropdown-btn');
+      if (!menu || !btn) return;
+
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        const searchInput = document.getElementById('country-search-input');
+        if (searchInput) {
+          searchInput.value = '';
+          renderCountryList('');
+          searchInput.focus();
+        }
+      } else {
+        closeCountryDropdown();
+      }
+    }
+
+    function closeCountryDropdown() {
+      const menu = document.getElementById('country-dropdown-menu');
+      const btn = document.getElementById('country-dropdown-btn');
+      if (menu) menu.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function filterCountries(value) {
+      renderCountryList(value);
+    }
+
+    document.addEventListener('click', (event) => {
+      const wrapper = document.getElementById('country-selector-wrapper');
+      if (wrapper && !wrapper.contains(event.target)) {
+        closeCountryDropdown();
+      }
+    });
+
+    // -----------------------------------------------------------------------
+    // 3. PROGRAM FILTERING, GLOBAL MAP & FORM INTERACTIONS
+    // -----------------------------------------------------------------------
+    let activeMapRegion = 'europe';
+    const mapRegionDetails = {
+      europe: {
+        en: {
+          banner: 'Europe — Anchored in Spain & across the region',
+          title: 'Europe',
+          body: 'Our European network is anchored in Spain and extends across the region. We work with creative communities, educational institutions and cultural partners to support talent and facilitate international opportunities.'
+        },
+        es: {
+          banner: 'Europa — Con base en España y toda la región',
+          title: 'Europa',
+          body: 'Nuestra red europea tiene su base en España y se extiende por toda la región. Trabajamos con comunidades creativas, instituciones educativas y socios culturales para apoyar el talento y facilitar oportunidades internacionales.'
+        }
+      },
+      americas: {
+        en: {
+          banner: 'North & South America — Vibrant creative communities across the Americas',
+          title: 'North & South America',
+          body: 'We connect with the vibrant creative communities throughout the Americas, supporting artistic exploration, across cultures and disciplines. Through partnerships and creative initiatives, we boost the visibility of local talent and facilitate connections with international networks.'
+        },
+        es: {
+          banner: 'América del Norte y del Sur — Comunidades creativas en todo el continente',
+          title: 'América del Norte y del Sur',
+          body: 'Conectamos con las dinámicas comunidades creativas de todo el continente americano, apoyando la exploración artística a través de diversas culturas y disciplinas. Mediante alianzas e iniciativas creativas, impulsamos la visibilidad del talento local y facilitamos conexiones con redes internacionales.'
+        }
+      },
+      africa: {
+        en: {
+          banner: 'Africa — Diverse cultural traditions & emerging creative industries',
+          title: 'Africa',
+          body: 'Africa is home to extraordinary creative talent and diverse cultural traditions, artistic practices and emerging creative industries. We strengthen opportunities for African creatives through educational support, funding, research, cultural exchange and partnerships with local organizations.'
+        },
+        es: {
+          banner: 'África — Tradiciones culturales diversas e industrias creativas emergentes',
+          title: 'África',
+          body: 'África alberga un talento creativo extraordinario, así como diversas tradiciones culturales, prácticas artísticas e industrias creativas emergentes. Fortalecemos las oportunidades para los creadores africanos mediante apoyo educativo, financiación, investigación, intercambio cultural y colaboraciones con organizaciones locales.'
+        }
+      }
+    };
+
+    function selectMapRegion(region) {
+      activeMapRegion = region;
+      ['europe', 'americas', 'africa'].forEach(r => {
+        const btn = document.getElementById('map-btn-' + r);
+        const shape = document.getElementById('map-shape-' + r);
+        const ring = document.getElementById('pin-ring-' + r);
+        const isSelected = r === region;
+
+        if (btn) {
+          btn.className = isSelected
+            ? 'px-3.5 py-1.5 rounded-full font-heading text-xs font-bold uppercase tracking-wider bg-vera-teal text-white transition-all'
+            : 'px-3.5 py-1.5 rounded-full font-heading text-xs font-bold uppercase tracking-wider bg-vera-light text-vera-teal hover:bg-vera-cyan/25 transition-all';
+        }
+        if (shape) {
+          shape.setAttribute('fill', isSelected ? '#3ED1E1' : '#C9EFF4');
+          shape.setAttribute('fill-opacity', isSelected ? '0.45' : '1');
+        }
+        if (ring) {
+          ring.setAttribute('r', isSelected ? '18' : '13');
+          ring.setAttribute('fill-opacity', isSelected ? '0.42' : '0.22');
+        }
+      });
+
+      const info = mapRegionDetails[region] && mapRegionDetails[region][currentLang];
+      if (info) {
+        const bannerEl = document.getElementById('map-active-label');
+        const titleEl = document.getElementById('map-detail-region');
+        const bodyEl = document.getElementById('map-detail-text');
+        if (bannerEl) bannerEl.textContent = info.banner;
+        if (titleEl) titleEl.textContent = info.title;
+        if (bodyEl) bodyEl.textContent = info.body;
+      }
+    }
+
+    const baseSetLanguage = setLanguage;
+    setLanguage = function(lang) {
+      baseSetLanguage(lang);
+      selectMapRegion(activeMapRegion);
+    };
+
+    function filterPrograms(key) {
+      const tabs = ['all', 'grant', 'fund', 'exhibition', 'network'];
+      tabs.forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        if (!el) return;
+        if (t === key) {
+          el.classList.add('program-tab-active');
+          el.classList.remove('bg-white', 'text-vera-teal');
+        } else {
+          el.classList.remove('program-tab-active');
+          el.classList.add('bg-white', 'text-vera-teal');
+        }
+      });
+
+      document.querySelectorAll('.program-card').forEach(card => {
+        if (key === 'all' || card.getAttribute('data-program') === key) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+      const errorBox = document.getElementById('contact-error');
+
+      if (!name || !email || !email.includes('@') || !message) {
+        errorBox.textContent = currentLang === 'en'
+          ? 'Please fill in your name, a valid email address, and your message.'
+          : 'Por favor, completa tu nombre, un correo electrónico válido y tu mensaje.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      document.getElementById('contact-form').classList.add('hidden');
+      document.getElementById('contact-success').classList.remove('hidden');
+    }
+
+    function resetContactForm() {
+      document.getElementById('contact-form').reset();
+      document.getElementById('contact-success').classList.add('hidden');
+      document.getElementById('contact-form').classList.remove('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. DONATE & BROCHURE MODALS
+    // -----------------------------------------------------------------------
+    function openDonateModal() {
+      document.getElementById('donate-form-view').classList.remove('hidden');
+      document.getElementById('donate-success-view').classList.add('hidden');
+      document.getElementById('donate-modal').classList.remove('hidden');
+    }
+
+    function closeDonateModal() {
+      document.getElementById('donate-modal').classList.add('hidden');
+    }
+
+    function setDonateFreq(freq) {
+      const once = document.getElementById('freq-once');
+      const monthly = document.getElementById('freq-monthly');
+      if (freq === 'once') {
+        once.className = 'py-2 rounded-full bg-vera-teal text-white font-heading text-xs font-bold uppercase tracking-wider transition-all';
+        monthly.className = 'py-2 rounded-full text-vera-teal font-heading text-xs font-bold uppercase tracking-wider transition-all';
+      } else {
+        monthly.className = 'py-2 rounded-full bg-vera-teal text-white font-heading text-xs font-bold uppercase tracking-wider transition-all';
+        once.className = 'py-2 rounded-full text-vera-teal font-heading text-xs font-bold uppercase tracking-wider transition-all';
+      }
+    }
+
+    function selectAmount(amt) {
+      document.getElementById('donate-custom').value = amt;
+      document.querySelectorAll('.donate-amt-btn').forEach(btn => {
+        if (btn.textContent.trim() === '$' + amt) {
+          btn.className = 'donate-amt-btn py-3 rounded-2xl border-2 border-vera-cyan bg-vera-light font-heading font-extrabold text-sm text-vera-teal transition-all';
+        } else {
+          btn.className = 'donate-amt-btn py-3 rounded-2xl border border-vera-teal/20 font-heading font-bold text-sm text-vera-teal hover:border-vera-cyan transition-all';
+        }
+      });
+    }
+
+    function submitDonation() {
+      document.getElementById('donate-form-view').classList.add('hidden');
+      document.getElementById('donate-success-view').classList.remove('hidden');
+    }
+
+    function openBrochureModal(programName) {
+      const select = document.getElementById('brochure-program');
+      if (!Array.from(select.options).some(opt => opt.value === programName)) {
+        const customOpt = document.createElement('option');
+        customOpt.value = programName;
+        customOpt.textContent = programName;
+        select.appendChild(customOpt);
+      }
+      select.value = programName;
+      document.getElementById('brochure-form-view').classList.remove('hidden');
+      document.getElementById('brochure-success-view').classList.add('hidden');
+      document.getElementById('brochure-modal').classList.remove('hidden');
+    }
+
+    function closeBrochureModal() {
+      document.getElementById('brochure-modal').classList.add('hidden');
+    }
+
+    function submitBrochureRequest(e) {
+      e.preventDefault();
+      document.getElementById('brochure-form-view').classList.add('hidden');
+      document.getElementById('brochure-success-view').classList.remove('hidden');
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const ham = document.getElementById('hamburger-icon');
+      const close = document.getElementById('close-icon');
+      menu.classList.toggle('hidden');
+      ham.classList.toggle('hidden');
+      close.classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      document.getElementById('hamburger-icon').classList.remove('hidden');
+      document.getElementById('close-icon').classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. PARALLAX SCROLLING, REVEAL OBSERVER & STAT COUNTERS
+    // -----------------------------------------------------------------------
+    const heroVisualCard = document.getElementById('hero-visual-card');
+    const heroEmblemStage = document.getElementById('hero-emblem-stage');
+    const heroOrbitSpark = document.getElementById('hero-orbit-spark');
+    const heroSlides = [...document.querySelectorAll('.hero-image-slide')];
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeHeroSlide = 0;
+    let heroSparkAngle = -Math.PI / 4;
+    let lastScrollY = window.scrollY;
+
+    function showHeroSlide(index) {
+      heroSlides.forEach((slide, slideIndex) => {
+        slide.classList.toggle('is-active', slideIndex === index);
+      });
+    }
+
+    function cycleHeroSlides() {
+      activeHeroSlide = (activeHeroSlide + 1) % heroSlides.length;
+      showHeroSlide(activeHeroSlide);
+    }
+
+    function positionHeroSpark() {
+      const radius = 43;
+      const x = 50 + Math.cos(heroSparkAngle) * radius;
+      const y = 50 + Math.sin(heroSparkAngle) * radius;
+      heroOrbitSpark.style.left = `${x}%`;
+      heroOrbitSpark.style.top = `${y}%`;
+      heroOrbitSpark.style.transform = `translate(-50%, -50%) rotate(${heroSparkAngle}rad)`;
+    }
+
+    if (!prefersReducedMotion) {
+      window.setInterval(cycleHeroSlides, 4800);
+    }
+
+    positionHeroSpark();
+
+    heroVisualCard.addEventListener('pointermove', (event) => {
+      if (prefersReducedMotion) return;
+      const bounds = heroVisualCard.getBoundingClientRect();
+      const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 10;
+      const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 10;
+      heroEmblemStage.style.setProperty('--emblem-x', `${x}px`);
+      heroEmblemStage.style.setProperty('--emblem-y', `${y}px`);
+    });
+
+    heroVisualCard.addEventListener('pointerleave', () => {
+      heroEmblemStage.style.setProperty('--emblem-x', '0px');
+      heroEmblemStage.style.setProperty('--emblem-y', '0px');
+    });
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const scrollDelta = scrollY - lastScrollY;
+      heroSparkAngle += scrollDelta * 0.004;
+      positionHeroSpark();
+      lastScrollY = scrollY;
+
+      document.querySelectorAll('.parallax-layer').forEach(layer => {
+        const speed = parseFloat(layer.getAttribute('data-speed')) || 0.1;
+        layer.style.transform = `translate3d(0, ${scrollY * speed}px, 0)`;
+      });
+    }, { passive: true });
+
+    // Intersection Observer for Reveal Animations & Stat Counters
+    let statsAnimated = false;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+
+          if (entry.target.closest('#impact') && !statsAnimated) {
+            statsAnimated = true;
+            document.querySelectorAll('.stat-counter').forEach(counter => {
+              const target = parseInt(counter.getAttribute('data-target'), 10);
+              const suffix = counter.getAttribute('data-suffix') || '';
+              const duration = 1400;
+              const start = performance.now();
+
+              function step(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 3);
+                counter.textContent = Math.floor(ease * target) + suffix;
+                if (progress < 1) requestAnimationFrame(step);
+              }
+              requestAnimationFrame(step);
+            });
+          }
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCountryList('');
+      selectMapRegion('europe');
+      document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
