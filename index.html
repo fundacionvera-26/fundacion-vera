@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fundación Verac - Sparking Creativity Worldwide</title>
 
-  <link rel="icon" type="image/png" href="Favicon.png" />
+  <link rel="icon" type="image/png" href="assets/images/Favicon.png" />
+  <link rel="preload" as="image" href="assets/images/Hero%201.jpg" fetchpriority="high" />
 
   <!-- Google Fonts: Montserrat, Playfair Display, EB Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -207,7 +208,7 @@
       <div class="flex items-center justify-between h-20">
         <!-- Brand Logo -->
         <a href="#top" class="flex items-center gap-3 group focus:outline-none" aria-label="Fundación Verac Home">
-          <img src="Logo.png" alt="Fundación Verac" class="h-12 w-auto shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <img src="assets/images/Logo.png" alt="Fundación Verac" class="h-12 w-auto shrink-0 transition-transform duration-300 group-hover:scale-105">
         </a>
 
         <!-- Desktop Navigation Links -->
@@ -263,9 +264,9 @@
     <!-- ===================================================================== -->
     <section class="relative min-h-[88vh] flex items-center overflow-hidden bg-gradient-to-br from-vera-light via-white to-[#DDF8FC]">
       <div id="hero-image-cycle" class="absolute inset-0 z-0" aria-hidden="true">
-        <img src="Hero 1.jpg" alt="" class="hero-image-slide hero-image-flipped is-active absolute inset-0 w-full h-full object-cover">
-        <img src="Hero 2.jpg" alt="" class="hero-image-slide absolute inset-0 w-full h-full object-cover">
-        <img src="Hero 3.jpg" alt="" class="hero-image-slide hero-image-lowered absolute inset-0 w-full h-full object-cover">
+        <img src="assets/images/Hero%201.jpg" alt="" fetchpriority="high" decoding="async" class="hero-image-slide hero-image-flipped is-active absolute inset-0 w-full h-full object-cover">
+        <img src="assets/images/Hero%202.jpg" alt="" fetchpriority="low" decoding="async" class="hero-image-slide absolute inset-0 w-full h-full object-cover">
+        <img src="assets/images/Hero%203.jpg" alt="" fetchpriority="low" decoding="async" class="hero-image-slide hero-image-lowered absolute inset-0 w-full h-full object-cover">
         <div class="hero-image-wash absolute inset-0"></div>
       </div>
 
@@ -388,7 +389,7 @@
               Creativity has the power to change the world
             </h1>
             <figure class="relative overflow-hidden rounded-3xl border border-vera-teal/10 shadow-soft mt-8">
-              <img src="Intro.jpg" alt="A group lifting a large globe together" class="w-full aspect-[16/10] object-cover object-center" />
+              <img src="assets/images/Intro.jpg" alt="A group lifting a large globe together" loading="lazy" decoding="async" class="w-full aspect-[16/10] object-cover object-center" />
               <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-vera-teal/90 to-transparent px-5 py-5 pt-14 text-white">
                 <div data-i18n="intro.refBadge" class="font-heading text-[11px] font-bold uppercase tracking-wider text-vera-cyan">Creative Ecosystem</div>
                 <div data-i18n="intro.refText" class="font-subtitle italic text-base">Scholarships · Research Grants · Exhibitions · Residencies</div>
@@ -512,7 +513,7 @@
 
           <div class="lg:col-span-6 lg:pt-12">
             <figure class="relative overflow-hidden rounded-3xl border border-vera-teal/10 shadow-soft">
-              <img src="Creative.jpg" alt="Creative community and international collaboration" class="w-full h-auto" />
+              <img src="assets/images/Creative.jpg" alt="Creative community and international collaboration" loading="lazy" decoding="async" class="w-full h-auto" />
               <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-vera-teal/90 to-transparent px-5 py-5 pt-14 text-white">
                 <div class="font-heading text-[11px] font-bold uppercase tracking-wider text-vera-cyan">Creative Community</div>
                 <div data-i18n="who.refNote" class="font-subtitle italic text-base">
@@ -532,7 +533,7 @@
                 <h1 data-i18n="who.missionTitle" class="font-heading font-extrabold text-2xl sm:text-3xl text-vera-teal">
                   Mission
                 </h1>
-                <span class="w-14 h-14 shrink-0" style="background-color: var(--vera-teal); -webkit-mask: url('Mission.png') center / contain no-repeat; mask: url('Mission.png') center / contain no-repeat;" aria-hidden="true"></span>
+                <span class="w-14 h-14 shrink-0" style="background-color: var(--vera-teal); -webkit-mask: url('assets/images/Mission.png') center / contain no-repeat; mask: url('assets/images/Mission.png') center / contain no-repeat;" aria-hidden="true"></span>
               </div>
               <p data-i18n="who.missionBody" class="font-body text-xl text-vera-teal/90 leading-relaxed">
                 To empower creative talent around the world by providing access to education, funding, resources and opportunities that enable creatives to develop their potential, bring ideas to life and make meaningful contributions to society.
@@ -547,7 +548,7 @@
                 <h1 data-i18n="who.visionTitle" class="font-heading font-extrabold text-2xl sm:text-3xl text-white">
                   Vision
                 </h1>
-                <span class="w-14 h-14 shrink-0" style="background-color: var(--vera-cyan); -webkit-mask: url('Vision.png') center / contain no-repeat; mask: url('Vision.png') center / contain no-repeat;" aria-hidden="true"></span>
+                <span class="w-14 h-14 shrink-0" style="background-color: var(--vera-cyan); -webkit-mask: url('assets/images/Vision.png') center / contain no-repeat; mask: url('assets/images/Vision.png') center / contain no-repeat;" aria-hidden="true"></span>
               </div>
               <p data-i18n="who.visionBody" class="font-body text-xl text-vera-light/95 leading-relaxed">
                 A world where creativity knows no boundaries, talent isn't limited by circumstance, and everyone has the opportunity to pursue their ideas and imagination.
@@ -564,7 +565,7 @@
             <h1 data-i18n="who.valuesTitle" class="font-heading font-extrabold text-2xl sm:text-4xl text-vera-teal">
               Values
             </h1>
-            <span class="w-14 h-14 shrink-0" style="background-color: var(--vera-teal); -webkit-mask: url('Values.png') center / contain no-repeat; mask: url('Values.png') center / contain no-repeat;" aria-hidden="true"></span>
+            <span class="w-14 h-14 shrink-0" style="background-color: var(--vera-teal); -webkit-mask: url('assets/images/Values.png') center / contain no-repeat; mask: url('assets/images/Values.png') center / contain no-repeat;" aria-hidden="true"></span>
           </div>
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -674,7 +675,7 @@
     <!-- ===================================================================== -->
     <!-- 5. WHAT WE DO (PROGRAMS, GLOBAL NETWORK & ADDITIONAL INITIATIVES)     -->
     <!-- ===================================================================== -->
-    <section id="what-we-do" class="pt-10 pb-20 sm:pt-14 sm:pb-28 bg-[#F7FDFE] bg-cover bg-center lg:bg-fixed border-y border-vera-teal/10" style="background-image: linear-gradient(rgba(247, 253, 254, 0.82), rgba(247, 253, 254, 0.82)), url('What%20We%20Do.jpg');">
+    <section id="what-we-do" class="pt-10 pb-20 sm:pt-14 sm:pb-28 bg-[#F7FDFE] bg-cover bg-center lg:bg-fixed border-y border-vera-teal/10" style="background-image: linear-gradient(rgba(247, 253, 254, 0.82), rgba(247, 253, 254, 0.82)), url('assets/images/What%20We%20Do.jpg');">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mx-auto text-center mb-14 reveal-up">
           <span data-i18n="what.eyebrow" class="inline-block font-heading font-bold text-xs uppercase tracking-[0.22em] text-vera-cyanHover mb-3">
@@ -761,7 +762,7 @@
               </a>
             </div>
             </div>
-            <img src="The Creator's Grant.jpg" alt="The Creator's Grant" class="w-full h-auto lg:h-full object-cover rounded-2xl" />
+            <img src="assets/images/The%20Creator's%20Grant.jpg" alt="The Creator's Grant" loading="lazy" decoding="async" class="w-full h-auto lg:h-full object-cover rounded-2xl" />
           </article>
 
           <!-- PROGRAM 2: THE CREATOR FUND -->
@@ -814,7 +815,7 @@
               </a>
             </div>
             </div>
-            <img src="The Creator Fund.jpg" alt="The Creator Fund" class="w-full h-auto lg:h-full object-cover rounded-2xl lg:order-1" />
+            <img src="assets/images/The%20Creator%20Fund.jpg" alt="The Creator Fund" loading="lazy" decoding="async" class="w-full h-auto lg:h-full object-cover rounded-2xl lg:order-1" />
           </article>
 
           <!-- PROGRAM 3: EXHIBITION & PRESENTATION GRANTS -->
@@ -865,7 +866,7 @@
               </a>
             </div>
             </div>
-            <img src="Exhibition &amp; Presentation Grants.jpg" alt="Exhibition and presentation grants" class="w-full h-auto lg:h-full object-cover rounded-2xl" />
+            <img src="assets/images/Exhibition%20&amp;%20Presentation%20Grants.jpg" alt="Exhibition and presentation grants" loading="lazy" decoding="async" class="w-full h-auto lg:h-full object-cover rounded-2xl" />
           </article>
 
           <!-- PROGRAM 4: GLOBAL CREATIVE NETWORK -->
@@ -915,7 +916,7 @@
               </a>
             </div>
             </div>
-            <img src="Global Creative Network.jpg" alt="Global Creative Network" class="w-full h-auto lg:h-full object-cover rounded-2xl lg:order-1" />
+            <img src="assets/images/Global%20Creative%20Network.jpg" alt="Global Creative Network" loading="lazy" decoding="async" class="w-full h-auto lg:h-full object-cover rounded-2xl lg:order-1" />
           </article>
 
           <!-- PROGRAM 5: ADDITIONAL SUPPORT INITIATIVES -->
@@ -991,7 +992,7 @@
                 </a>
               </div>
             </div>
-            <img src="Additional Support.jpg" alt="Additional support initiatives" class="w-full h-auto lg:h-full object-cover rounded-2xl" />
+            <img src="assets/images/Additional%20Support.jpg" alt="Additional support initiatives" loading="lazy" decoding="async" class="w-full h-auto lg:h-full object-cover rounded-2xl" />
           </article>
 
         </div>
@@ -1005,7 +1006,7 @@
     <section id="our-approach" class="py-20 sm:py-28 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 items-center gap-10 mb-14 reveal-up">
-          <img src="Our Approach.jpg" alt="Hands working together on a creative design project" class="w-full aspect-[4/3] object-cover rounded-3xl shadow-soft lg:aspect-auto lg:h-full" />
+          <img src="assets/images/Our%20Approach.jpg" alt="Hands working together on a creative design project" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover rounded-3xl shadow-soft lg:aspect-auto lg:h-full" />
           <div class="max-w-3xl text-center lg:text-left">
             <span data-i18n="approach.eyebrow" class="inline-block font-heading font-bold text-xs uppercase tracking-[0.22em] text-vera-cyanHover mb-3">
               Our approach
@@ -1028,7 +1029,7 @@
           <div class="group rounded-3xl bg-white border border-vera-teal/15 p-8 shadow-soft hover:-translate-y-1 hover:border-vera-cyan hover:shadow-card transition-all duration-300">
             <div class="mb-6">
               <div class="w-14 h-14 rounded-2xl bg-vera-light flex items-center justify-center group-hover:bg-vera-cyan/25 transition-colors">
-                <span class="w-8 h-8 transition-transform duration-300 group-hover:scale-110" style="background-color: var(--vera-teal); -webkit-mask: url('Financial%20Support.png') center / contain no-repeat; mask: url('Financial%20Support.png') center / contain no-repeat;" aria-hidden="true"></span>
+                <span class="w-8 h-8 transition-transform duration-300 group-hover:scale-110" style="background-color: var(--vera-teal); -webkit-mask: url('assets/images/Financial%20Support.png') center / contain no-repeat; mask: url('assets/images/Financial%20Support.png') center / contain no-repeat;" aria-hidden="true"></span>
               </div>
             </div>
             <p data-i18n="approach.p1" class="font-subtitle text-xl font-medium text-vera-teal leading-snug">
@@ -1040,7 +1041,7 @@
           <div class="group rounded-3xl bg-white border border-vera-teal/15 p-8 shadow-soft hover:-translate-y-1 hover:border-vera-cyan hover:shadow-card transition-all duration-300">
             <div class="mb-6">
               <div class="w-14 h-14 rounded-2xl bg-vera-light flex items-center justify-center group-hover:bg-vera-cyan/25 transition-colors">
-                <span class="w-8 h-8 transition-transform duration-300 group-hover:scale-110" style="background-color: var(--vera-teal); -webkit-mask: url('Mentorship.png') center / contain no-repeat; mask: url('Mentorship.png') center / contain no-repeat;" aria-hidden="true"></span>
+                <span class="w-8 h-8 transition-transform duration-300 group-hover:scale-110" style="background-color: var(--vera-teal); -webkit-mask: url('assets/images/Mentorship.png') center / contain no-repeat; mask: url('assets/images/Mentorship.png') center / contain no-repeat;" aria-hidden="true"></span>
               </div>
             </div>
             <p data-i18n="approach.p2" class="font-subtitle text-xl font-medium text-vera-teal leading-snug">
@@ -1052,7 +1053,7 @@
           <div class="group rounded-3xl bg-white border border-vera-teal/15 p-8 shadow-soft hover:-translate-y-1 hover:border-vera-cyan hover:shadow-card transition-all duration-300">
             <div class="mb-6">
               <div class="w-14 h-14 rounded-2xl bg-vera-light flex items-center justify-center group-hover:bg-vera-cyan/25 transition-colors">
-                <span class="w-8 h-8 transition-transform duration-300 group-hover:scale-110" style="background-color: var(--vera-teal); -webkit-mask: url('Creative%20Spaces.png') center / contain no-repeat; mask: url('Creative%20Spaces.png') center / contain no-repeat;" aria-hidden="true"></span>
+                <span class="w-8 h-8 transition-transform duration-300 group-hover:scale-110" style="background-color: var(--vera-teal); -webkit-mask: url('assets/images/Creative%20Spaces.png') center / contain no-repeat; mask: url('assets/images/Creative%20Spaces.png') center / contain no-repeat;" aria-hidden="true"></span>
               </div>
             </div>
             <p data-i18n="approach.p3" class="font-subtitle text-xl font-medium text-vera-teal leading-snug">
@@ -1064,7 +1065,7 @@
           <div class="group rounded-3xl bg-white border border-vera-teal/15 p-8 shadow-soft hover:-translate-y-1 hover:border-vera-cyan hover:shadow-card transition-all duration-300">
             <div class="mb-6">
               <div class="w-14 h-14 rounded-2xl bg-vera-light flex items-center justify-center group-hover:bg-vera-cyan/25 transition-colors">
-                <span class="w-8 h-8 transition-transform duration-300 group-hover:scale-110" style="background-color: var(--vera-teal); -webkit-mask: url('International%20Exposure.png') center / contain no-repeat; mask: url('International%20Exposure.png') center / contain no-repeat;" aria-hidden="true"></span>
+                <span class="w-8 h-8 transition-transform duration-300 group-hover:scale-110" style="background-color: var(--vera-teal); -webkit-mask: url('assets/images/International%20Exposure.png') center / contain no-repeat; mask: url('assets/images/International%20Exposure.png') center / contain no-repeat;" aria-hidden="true"></span>
               </div>
             </div>
             <p data-i18n="approach.p4" class="font-subtitle text-xl font-medium text-vera-teal leading-snug">
@@ -1076,7 +1077,7 @@
           <div class="group rounded-3xl bg-white border border-vera-teal/15 p-8 shadow-soft hover:-translate-y-1 hover:border-vera-cyan hover:shadow-card transition-all duration-300">
             <div class="mb-6">
               <div class="w-14 h-14 rounded-2xl bg-vera-light flex items-center justify-center group-hover:bg-vera-cyan/25 transition-colors">
-                <span class="w-8 h-8 transition-transform duration-300 group-hover:scale-110" style="background-color: var(--vera-teal); -webkit-mask: url('Collaboration.png') center / contain no-repeat; mask: url('Collaboration.png') center / contain no-repeat;" aria-hidden="true"></span>
+                <span class="w-8 h-8 transition-transform duration-300 group-hover:scale-110" style="background-color: var(--vera-teal); -webkit-mask: url('assets/images/Collaboration.png') center / contain no-repeat; mask: url('assets/images/Collaboration.png') center / contain no-repeat;" aria-hidden="true"></span>
               </div>
             </div>
             <p data-i18n="approach.p5" class="font-subtitle text-xl font-medium text-vera-teal leading-snug">
@@ -1088,7 +1089,7 @@
           <div class="group rounded-3xl bg-white border border-vera-teal/15 p-8 shadow-soft hover:-translate-y-1 hover:border-vera-cyan hover:shadow-card transition-all duration-300">
             <div class="mb-6">
               <div class="w-14 h-14 rounded-2xl bg-vera-light flex items-center justify-center group-hover:bg-vera-cyan/25 transition-colors">
-                <span class="w-8 h-8 transition-transform duration-300 group-hover:scale-110" style="background-color: var(--vera-teal); -webkit-mask: url('Platforms.png') center / contain no-repeat; mask: url('Platforms.png') center / contain no-repeat;" aria-hidden="true"></span>
+                <span class="w-8 h-8 transition-transform duration-300 group-hover:scale-110" style="background-color: var(--vera-teal); -webkit-mask: url('assets/images/Platforms.png') center / contain no-repeat; mask: url('assets/images/Platforms.png') center / contain no-repeat;" aria-hidden="true"></span>
               </div>
             </div>
             <p data-i18n="approach.p6" class="font-subtitle text-xl font-medium text-vera-teal leading-snug">
@@ -1102,7 +1103,7 @@
     <!-- ===================================================================== -->
     <!-- 7. WHERE WE WORK (EUROPE, NORTH & SOUTH AMERICA, AFRICA)              -->
     <!-- ===================================================================== -->
-    <section id="where-we-work" class="relative py-20 sm:py-28 bg-[#F7FDFE] bg-center bg-no-repeat lg:bg-fixed border-y border-vera-teal/10 overflow-hidden" style="background-image: linear-gradient(rgba(247, 253, 254, 0.82), rgba(247, 253, 254, 0.82)), url('interactive-network-map-bg.svg'); background-size: auto, min(100%, 1200px) auto;">
+    <section id="where-we-work" class="relative py-20 sm:py-28 bg-[#F7FDFE] bg-center bg-no-repeat lg:bg-fixed border-y border-vera-teal/10 overflow-hidden" style="background-image: linear-gradient(rgba(247, 253, 254, 0.82), rgba(247, 253, 254, 0.82)), url('assets/images/interactive-network-map-bg.svg'); background-size: auto, min(100%, 1200px) auto;">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 items-center gap-10 mb-12 reveal-up">
           <div class="max-w-4xl text-center lg:text-left">
@@ -1124,7 +1125,7 @@
               </p>
             </div>
           </div>
-          <img src="Where We Work.jpg" alt="Children creating artwork together" class="w-full aspect-[4/3] object-cover rounded-3xl shadow-soft lg:aspect-auto lg:h-full" />
+          <img src="assets/images/Where%20We%20Work.jpg" alt="Children creating artwork together" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover rounded-3xl shadow-soft lg:aspect-auto lg:h-full" />
         </div>
 
         <!-- Interactive Global Network Map (Europe, Americas, Africa) -->
@@ -1210,7 +1211,7 @@
                 <div id="map-detail-region" class="font-heading font-extrabold text-lg text-vera-teal">
                   Europe
                 </div>
-                <img id="map-detail-icon" src="Europe.png" alt="" aria-hidden="true" class="w-10 h-10 object-contain shrink-0" />
+                <img id="map-detail-icon" src="assets/images/Europe.png" alt="" aria-hidden="true" loading="lazy" decoding="async" class="w-10 h-10 object-contain shrink-0" />
               </div>
               <p id="map-detail-text" class="font-body text-lg text-vera-teal/90 leading-relaxed">
                 Our European network is anchored in Spain and extends across the region. We work with creative communities, educational institutions and cultural partners to support talent and facilitate international opportunities.
@@ -1256,7 +1257,7 @@
             </div>
 
             <div class="group relative aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[26rem] overflow-hidden rounded-3xl shadow-soft">
-              <img src="Get Involved.jpg" alt="A diverse group of young people coming together" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <img src="assets/images/Get%20Involved.jpg" alt="A diverse group of young people coming together" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
               <div class="absolute inset-0 bg-gradient-to-t from-vera-teal/25 via-transparent to-transparent pointer-events-none"></div>
             </div>
           </div>
@@ -1311,20 +1312,19 @@
             </h2>
             <p data-i18n="contact.body" class="font-body text-xl text-vera-light/85 leading-relaxed">
               Are you a creative professional, institution or organization interested in working with us?
-              </p>
-              <p data-i18n="contact.body2" class="font-body text-xl text-vera-light/85 leading-relaxed">
-                Or, are you interested in applying for a grant, exploring a partnership or becoming part of our creative network?
-              </p>
-              <p data-i18n="contact.body3" class="font-body text-xl text-vera-light/85 leading-relaxed">
-                We'd love to hear from you. Get in touch and tell us what you're working on or how you'd like to collaborate.
-              </p>
+            </p>
+            <p data-i18n="contact.body2" class="font-body text-xl text-vera-light/85 leading-relaxed">
+              Or, are you interested in applying for a grant, exploring a partnership or becoming part of our creative network?
+            </p>
+            <p data-i18n="contact.body3" class="font-body text-xl text-vera-light/85 leading-relaxed">
+              We'd love to hear from you. Get in touch and tell us what you're working on or how you'd like to collaborate.
             </p>
 
             <!-- Flat-Icon Info Blocks: Email & Find us on -->
             <div class="pt-4 space-y-4">
               <div class="flex items-center gap-4 p-4 rounded-2xl bg-vera-light/10 border border-vera-light/20">
                 <div class="w-11 h-11 rounded-xl bg-vera-light/15 flex items-center justify-center text-vera-cyan shrink-0">
-                  <span class="w-6 h-6" style="background-color: var(--vera-cyan); -webkit-mask: url('Email.png') center / contain no-repeat; mask: url('Email.png') center / contain no-repeat;" aria-hidden="true"></span>
+                  <span class="w-6 h-6" style="background-color: var(--vera-cyan); -webkit-mask: url('assets/images/Email.png') center / contain no-repeat; mask: url('assets/images/Email.png') center / contain no-repeat;" aria-hidden="true"></span>
                 </div>
                 <div>
                   <div data-i18n="contact.emailLabel" class="font-heading text-[11px] font-bold uppercase tracking-wider text-vera-light/70">Email</div>
@@ -1334,7 +1334,7 @@
 
               <div class="flex items-center gap-4 p-4 rounded-2xl bg-vera-light/10 border border-vera-light/20">
                 <div class="w-11 h-11 rounded-xl bg-vera-light/15 flex items-center justify-center text-vera-cyan shrink-0">
-                  <span class="w-6 h-6" style="background-color: var(--vera-cyan); -webkit-mask: url('Location.png') center / contain no-repeat; mask: url('Location.png') center / contain no-repeat;" aria-hidden="true"></span>
+                  <span class="w-6 h-6" style="background-color: var(--vera-cyan); -webkit-mask: url('assets/images/Location.png') center / contain no-repeat; mask: url('assets/images/Location.png') center / contain no-repeat;" aria-hidden="true"></span>
                 </div>
                 <div>
                   <div data-i18n="contact.addressLabel" class="font-heading text-[11px] font-bold uppercase tracking-wider text-vera-light/70">Find us on</div>
@@ -1348,6 +1348,10 @@
           <div class="lg:col-span-7">
             <div class="rounded-3xl bg-vera-light border border-vera-light/20 p-7 sm:p-10 shadow-soft">
               <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-6" novalidate>
+                <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+                  <label for="contact-website">Leave this field empty</label>
+                  <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" />
+                </div>
                 <div class="grid sm:grid-cols-2 gap-6">
                   <!-- Full Name -->
                   <div>
@@ -1463,6 +1467,9 @@
                 <p data-i18n="form.successBody" class="font-body text-xl text-vera-teal/90 max-w-md mx-auto">
                   Thank you for reaching out to Fundación Verac. Our team will review your message and respond shortly.
                 </p>
+                <p id="contact-email-warning" data-i18n="form.emailNotificationError" class="hidden text-sm font-body text-amber-800 max-w-md mx-auto" role="status">
+                  Your enquiry was saved, but we couldn't notify our team by email. Please contact contact@fundacionverac.org directly.
+                </p>
                 <button type="button" onclick="resetContactForm()" data-i18n="form.sendAnother" class="mt-2 px-6 py-2.5 rounded-full bg-white border border-vera-teal/20 font-heading text-xs font-bold uppercase tracking-wider text-vera-teal hover:border-vera-cyan transition-all">
                   Send another message
                 </button>
@@ -1484,7 +1491,7 @@
         <!-- Logo & Tagline -->
         <div class="flex h-full flex-col lg:col-span-5">
           <a href="#top" class="inline-flex items-center gap-3.5 group" aria-label="Fundación Verac Top">
-            <img src="Logo.png" alt="Fundación Verac" class="h-20 sm:h-24 w-auto shrink-0">
+            <img src="assets/images/Logo.png" alt="Fundación Verac" class="h-20 sm:h-24 w-auto shrink-0">
           </a>
 
           <div class="mt-4 flex flex-col justify-between flex-1">
@@ -1877,7 +1884,9 @@
         'contact.eyebrow': 'Connect with us!',
         'contact.h1': 'Connect with us!',
         'contact.h2': 'Wherever creativity takes you, we\'re ready to connect.',
-        'contact.body': 'Are you a creative professional, institution or organization interested in working with us? Or, are you interested in applying for a grant, exploring a partnership or becoming part of our creative network? We\'d love to hear from you. Get in touch and tell us what you\'re working on or how you\'d like to collaborate.',
+        'contact.body': 'Are you a creative professional, institution or organization interested in working with us?',
+        'contact.body2': 'Or, are you interested in applying for a grant, exploring a partnership or becoming part of our creative network?',
+        'contact.body3': 'We\'d love to hear from you. Get in touch and tell us what you\'re working on or how you\'d like to collaborate.',
         'contact.emailLabel': 'Email',
         'contact.addressLabel': 'Find us on',
         'contact.addressValue': 'Calle de Lira, 8 (28007) Madrid',
@@ -1901,6 +1910,7 @@
         'form.submitError': 'We could not send your message right now. Please try again.',
         'form.successTitle': 'Message received!',
         'form.successBody': 'Thank you for reaching out to Fundación Verac. Our team will review your message and respond shortly.',
+        'form.emailNotificationError': 'Your enquiry was saved, but we couldn\'t notify our team by email. Please contact contact@fundacionverac.org directly.',
         'form.sendAnother': 'Send another message',
 
         'topics.general': 'General inquiry',
@@ -2118,7 +2128,9 @@
         'contact.eyebrow': 'Contacta con nosotras',
         'contact.h1': 'Contacta con nosotras',
         'contact.h2': 'Adondequiera que te lleve la creatividad, estamos listos para conectar.',
-        'contact.body': '¿Eres un profesional, una institución o una organización del ámbito creativo y te interesa trabajar con nosotros? ¿O tal vez te interesa solicitar una subvención, explorar una alianza o formar parte de nuestra red creativa? Nos encantaría saber de ti. Ponte en contacto con nosotros y cuéntanos en qué estás trabajando o cómo te gustaría colaborar.',
+        'contact.body': '¿Eres un profesional, una institución o una organización del ámbito creativo y te interesa trabajar con nosotros?',
+        'contact.body2': '¿O tal vez te interesa solicitar una subvención, explorar una alianza o formar parte de nuestra red creativa?',
+        'contact.body3': 'Nos encantaría saber de ti. Ponte en contacto con nosotros y cuéntanos en qué estás trabajando o cómo te gustaría colaborar.',
         'contact.emailLabel': 'Correo electrónico',
         'contact.addressLabel': 'Encuéntranos en',
         'contact.addressValue': 'Calle de Lira, 8 (28007) Madrid',
@@ -2142,6 +2154,7 @@
         'form.submitError': 'No pudimos enviar tu mensaje ahora. Inténtalo de nuevo.',
         'form.successTitle': '¡Mensaje recibido!',
         'form.successBody': 'Gracias por contactar con Fundación Verac. Nuestro equipo revisará tu consulta y te responderá muy pronto.',
+        'form.emailNotificationError': 'Tu consulta se ha guardado, pero no hemos podido avisar a nuestro equipo por correo. Escribe directamente a contact@fundacionverac.org.',
         'form.sendAnother': 'Enviar otro mensaje',
 
         'topics.general': 'Consulta general',
@@ -2209,6 +2222,27 @@
         const error = new Error(`Supabase request failed with status ${response.status}`);
         error.status = response.status;
         throw error;
+      }
+    }
+
+    async function sendContactNotification(submission) {
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+      try {
+        const response = await fetch('/contact-notification.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(submission),
+          signal: controller.signal
+        });
+
+        if (!response.ok) {
+          const error = new Error(`Contact email notification failed with status ${response.status}`);
+          error.status = response.status;
+          throw error;
+        }
+      } finally {
+        window.clearTimeout(timeoutId);
       }
     }
 
@@ -2720,8 +2754,11 @@
       const dialCode = document.getElementById('selected-dial').textContent.trim();
       const inquiryType = document.getElementById('contact-topic').value;
       const message = document.getElementById('contact-message').value.trim();
+      const honeypot = document.getElementById('contact-website').value.trim();
       const errorBox = document.getElementById('contact-error');
       const submitButton = document.getElementById('contact-submit');
+
+      if (honeypot) return;
 
       if (!name || !email || !email.includes('@') || !message) {
         errorBox.dataset.i18n = 'form.validationError';
@@ -2733,7 +2770,7 @@
       errorBox.classList.add('hidden');
       submitButton.disabled = true;
       try {
-        await insertSupabaseRecord('contact_submissions', {
+        const submission = {
           full_name: name,
           email,
           company_organization: company || null,
@@ -2741,7 +2778,18 @@
           phone: phoneNumber ? `${dialCode} ${phoneNumber}` : null,
           inquiry_type: inquiryType,
           message
-        });
+        };
+        await insertSupabaseRecord('contact_submissions', submission);
+
+        let notificationFailed = false;
+        try {
+          await sendContactNotification({ ...submission, website: honeypot });
+        } catch (notificationError) {
+          console.error('Contact email notification failed:', notificationError);
+          notificationFailed = true;
+        }
+
+        document.getElementById('contact-email-warning').classList.toggle('hidden', !notificationFailed);
         document.getElementById('contact-form').classList.add('hidden');
         document.getElementById('contact-success').classList.remove('hidden');
       } catch (error) {
@@ -2756,6 +2804,7 @@
 
     function resetContactForm() {
       document.getElementById('contact-form').reset();
+      document.getElementById('contact-email-warning').classList.add('hidden');
       document.getElementById('contact-success').classList.add('hidden');
       document.getElementById('contact-form').classList.remove('hidden');
     }

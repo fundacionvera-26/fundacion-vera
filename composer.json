@@ -1,0 +1,8 @@
+{
+  "name": "fundacionvera-26/fundacion-vera",
+  "description": "Fundación Verac website and contact email notification endpoint",
+  "license": "proprietary",
+  "require": {
+    "phpmailer/phpmailer": "^7.5"
+  }
+}
