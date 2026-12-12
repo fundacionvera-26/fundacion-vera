@@ -5,6 +5,9 @@ use PHPMailer\PHPMailer\PHPMailer;
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+ini_set('error_log', dirname(__DIR__) . '/private/contact-mailer-error.log');
 
 function respond(int $status, array $payload): never
 {
